@@ -1,0 +1,164 @@
+---
+// /meet-the-team — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import img_team_photo from "../assets/pages/meet-the-team/team-photo.png";
+import img_dr_katie_morgan from "../assets/pages/meet-the-team/dr-katie-morgan.png";
+import img_shelly from "../assets/pages/meet-the-team/shelly.png";
+import img_brittany from "../assets/pages/meet-the-team/brittany.png";
+import img_coming_soon2 from "../assets/pages/meet-the-team/coming-soon2.png";
+import img_coming_soon from "../assets/pages/meet-the-team/coming-soon.png";
+import img_christine from "../assets/pages/meet-the-team/christine.png";
+import img_coming_soon3 from "../assets/pages/meet-the-team/coming-soon3.png";
+import img_review_us from "../assets/pages/meet-the-team/review-us.jpg";
+import img_morgan_map from "../assets/pages/meet-the-team/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"Meet Our Doctor | Dr. Katie Morgan"} titleTemplate="full" description={"Dr. Katie Morgan Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."} wfPage="62335b18297ebaad91844632">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1 class="heading-6 page-title">Meet The Team</h1></div>
+<img src="/images/pages/meet-the-team/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/meet-the-team/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">what makes us different</div>
+<h2 class="section-title slide-in-2">Our Approach to Veterinary Care in Cape Coral, FL</h2></div>
+<div class="slide-in-3 w-richtext">
+<p>As a client of Morgan Veterinary Practice, you can expect our full attention to your pet’s needs. When you arrive for your appointment, you will be greeted warmly and we’ll invite you into an examination room after checking in your pet. One of our veterinary technicians will start by asking about your pet’s medical history, current condition, and the reason for your visit, gathering data for the doctor. One of our doctors will then examine your pet, ask you further questions, and may recommend diagnostic tests. Once the tests have been run, which can usually be done in-house, the doctor will discuss a possible diagnosis and treatment plan, if warranted.<br /></p>
+<p>This is a great time to ask questions. Our veterinary team wants to make sure you’re completely comfortable with the information we’re providing. Our veterinary technician will come back to wrap things up and will provide you with helpful pet care information, answering any wellness and care questions you may have. Our front desk staff will process your payment and schedule any needed follow-up appointments.<br /></p>
+<p><strong>Please note:</strong> Our goal is to see all our clients and patients on time, and although we have contingencies for emergencies, there will be times when the unexpected creates delays. We will ensure these situations are minimized as much as possible. We are excited to meet you and your pets!</p></div>
+<Image src={img_team_photo} alt="" widths={[500, 800, 1080, img_team_photo.width]} sizes="(max-width: 991px) 95vw, 800px" class="team-image" /></div></div>
+<div class="generic-section">
+<div class="container">
+<div class="meet-section-wrapper">
+<div class="meet-section-content-wrapper">
+<div class="compound-title compound-title-left">
+<h2 class="section-title"><strong>Dr. Katie Morgan</strong></h2></div>
+<div class="w-richtext">
+<p>Born and raised in Texas, Dr. Katie Morgan earned her Bachelors of Science degree from Texas A&amp;M majoring in Animal Science in the year 2007. She attended Ross University, School of Veterinary Medicine, and graduated in 2011. </p>
+<p>In her spare time, Dr Morgan likes basking in the sun, lying on the beach, fishing, and scuba diving. So, it was no surprise when she applied to Veterinary hospitals located in the state of Florida. Dr. Morgan also enjoys exploring state parks with her Australian cattle dog, and hiking companion, Ace.</p>
+<p>She loves to travel and enjoys relaxing at home with her pets, especially her cat, Ziva, who craves Dr. Morgan’s attention.<br /></p></div></div>
+<div class="meet-section-image-wrapper slide-right-1 photo-right">
+<Image src={img_dr_katie_morgan} alt="" widths={[500, 800, 1080, img_dr_katie_morgan.width]} sizes="(max-width: 767px) 95vw, (max-width: 1279px) 43vw, 495px" class="meet-section-image" /></div></div></div></div>
+<div class="generic-section">
+<div class="container">
+<h2 class="section-title section-dr text-center">Meet Our Team</h2>
+<div class="team-grid">
+<div class="team-box">
+<Image src={img_shelly} alt="" widths={[500, 800, 1080, img_shelly.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.328125px" class="image-5 team-image" />
+<div class="team-title">Shelly</div>
+<div class="team-name">Practice Manager</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div>
+<div class="team-box">
+<Image src={img_brittany} alt="" widths={[500, 800, 1080, img_brittany.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.328125px" class="image-5 team-image" />
+<div class="team-title">Brittany</div>
+<div class="team-name">Technician</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div>
+<div class="team-box">
+<Image src={img_coming_soon2} alt="" widths={[500, 800, 1080, img_coming_soon2.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.34375px" class="image-5 team-image" />
+<div class="team-title">Nikki</div>
+<div class="team-name">Technician</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div>
+<div class="team-box">
+<Image src={img_coming_soon} alt="" widths={[500, 800, 1080, img_coming_soon.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.328125px" class="image-5 team-image" />
+<div class="team-title">Mariah</div>
+<div class="team-name">Kennel Technician / Receptionist</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div>
+<div class="team-box">
+<Image src={img_christine} alt="" widths={[500, 800, 1080, img_christine.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.328125px" class="image-5 team-image" />
+<div class="team-title">Christine</div>
+<div class="team-name">Receptionist</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div>
+<div class="team-box">
+<Image src={img_coming_soon3} alt="" widths={[500, 800, 1080, img_coming_soon3.width]} sizes="(max-width: 479px) 95vw, (max-width: 991px) 46vw, (max-width: 1279px) 30vw, 345.34375px" class="image-5 team-image" />
+<div class="team-title">Nicole</div>
+<div class="team-name">Groomer</div>
+<div class="cta-wrapper hide">
+<a href="#" class="button read-bio w-button">Learn more</a>
+<div class="team-bio-more">
+<div>Bio Coming Soon...</div>
+<a href="#" class="button-2 button-outline white button-close-bio w-button">Close</a></div></div></div></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/meet-the-team/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/meet-the-team/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/meet-the-team/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/meet-the-team/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>

@@ -1,0 +1,129 @@
+---
+// /contact-us — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover). The appointment form is Gravity Form 1064 (src/data/forms.ts);
+// the Webflow form below it only renders if that embed is removed.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import GravityFormIframe from "../components/GravityFormIframe.astro";
+import { gravityFormEmbeds } from "../data/forms";
+import img_cat1_300 from "../assets/pages/contact-us/cat1-300.jpg";
+import img_review_us from "../assets/pages/contact-us/review-us.jpg";
+import img_morgan_map from "../assets/pages/contact-us/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"Contact Us"} titleTemplate="full" description={""} wfPage="623b8dc494da013370bbd922">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1 class="page-title">Appointment Request</h1>
+<div class="page-tagline mw">To Request an appointment online complete the form below. A team member will schedule your appointment request date by phone with you within two business days. Your appointment request is not scheduled until we have confirmed and verified it with you by phone.</div></div>
+<img src="/images/pages/contact-us/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/contact-us/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="section-flex">
+<div>
+<Image src={img_cat1_300} alt="" class="cat-breaking-side-bar" /></div>
+<div>
+<div class="text-center w-richtext">
+<p> NOTE: If you have an emergency, please call the office immediately.</p></div>
+{gravityFormEmbeds["appointment-request"] ? (
+<Fragment>
+<GravityFormIframe formId="appointment-request" title="Appointment request form" />
+</Fragment>
+) : (
+<div class="w-form">
+<form id="wf-form-Appointment-Request" name="wf-form-Appointment-Request">
+<div class="form-item-group">
+<label for="name">Name*</label>
+<input class="input-field-2 w-input" maxlength="256" name="name" placeholder="" type="text" id="name" required /></div>
+<div class="form-item-group-wrapper">
+<div class="form-item-group half with-selector">
+<label for="name" class="full-text-field">Phone*</label>
+<select id="phone-class" name="phone-class" class="select-field-2 w-select"><option value="Cell">Cell</option><option value="Home">Home</option></select>
+<input class="input-field-2 with-selector w-input" maxlength="256" name="Phone" placeholder="" type="tel" id="Phone" required /></div>
+<div class="form-item-group half">
+<label for="email">Email Address*</label>
+<input class="input-field-2 w-input" maxlength="256" name="email" placeholder="" type="email" id="email" required /></div></div>
+<div class="form-item-group-wrapper">
+<div class="form-item-group one-third">
+<label for="Source-4" class="full-text-field">How Did You <span class="form-label-span">Hear About Us?</span></label>
+<select id="Source-4" name="Source" class="select-field-2 select-field-full w-select"><option value="Google">Google</option><option value="Family / Friend">Family / Friend</option><option value="Facebook">Facebook</option><option value="Sign / Drive By">Sign / Drive By</option></select></div>
+<div class="form-item-group one-third">
+<label for="Current-Patient" class="full-text-field">Are You A <span class="form-label-span">Current Patient?</span></label>
+<select id="Current-Patient" name="Current-Patient" class="select-field-2 select-field-full w-select"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+<div class="form-item-group one-third">
+<label for="Reason-For-Visit-3" class="full-text-field">Reason For Visit <span class="form-label-span">(required)</span></label>
+<select id="Reason-For-Visit-3" name="Reason-For-Visit" class="select-field-2 select-field-full w-select"><option value="Wellness Program">Wellness Program</option><option value="Office Visit (Sick)">Office Visit (Sick)</option><option value="Technician - Vaccine Booster Only">Technician - Vaccine Booster Only</option></select></div></div>
+<div class="form-section-divider-2"></div>
+<div class="form-section-title">First Choice</div>
+<div class="form-item-group-wrapper">
+<div class="form-item-group two-thirds">
+<label for="First-Choice-Date">Date of Appointment</label>
+<input class="input-field-2 w-input" maxlength="256" name="First-Choice-Date" placeholder="" type="text" id="First-Choice-Date" required /></div>
+<div class="form-item-group one-third">
+<label for="First-Choice-Time" class="full-text-field">Time of Appointment</label>
+<select id="First-Choice-Time" name="First-Choice-Time" class="select-field-2 select-field-full w-select"><option value="AM">AM</option><option value="PM">PM</option></select></div></div>
+<div class="form-section-title">Second Choice</div>
+<div class="form-item-group-wrapper">
+<div class="form-item-group two-thirds">
+<label for="Second-Choice-Date">Date of Appointment</label>
+<input class="input-field-2 w-input" maxlength="256" name="Second-Choice-Date" placeholder="" type="text" id="Second-Choice-Date" required /></div>
+<div class="form-item-group one-third">
+<label for="Second-Choice-Time" class="full-text-field">Time of Appointment</label>
+<select id="Second-Choice-Time" name="Second-Choice-Time" class="select-field-2 select-field-full w-select"><option value="AM">AM</option><option value="PM">PM</option></select></div></div>
+<input type="submit" data-wait="Please wait..." class="button submit w-button" value="Submit the Form" /></form>
+<div class="form-success-message-2 w-form-done">
+<div>Thank you! Your submission has been received!</div></div>
+<div class="w-form-fail">
+<div>Oops! Something went wrong while submitting the form.</div></div></div>
+)}</div></div></div></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/contact-us/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/contact-us/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/contact-us/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>

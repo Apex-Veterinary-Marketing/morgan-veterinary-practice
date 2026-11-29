@@ -1,28 +1,95 @@
 ---
-// Blog — the live Webflow page: the post list, newest first, 2 per page
-// (components/BlogList.astro). Later pages are /blog/page/N/.
+// /blog — the live Webflow page (the post list = src/content/blog, all posts, newest first as on live) (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeader from "../../components/PageHeader.astro";
-import BlogList from "../../components/BlogList.astro";
-import { BLOG_BASE, POSTS_PER_PAGE, getListedPosts } from "../../lib/data/blog";
-import CtaSection from "../../components/CtaSection.astro";
-import LocationSection from "../../components/LocationSection.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../../lib/data/site";
+import { phoneHref } from "../../lib/utils/phone";
+import { getListedPosts, postHref } from "../../lib/data/blog";
+import img_review_us from "../../assets/pages/index/review-us.jpg";
+import img_morgan_map from "../../assets/pages/index/morgan-map.jpg";
 
+const site = await getSiteInfo();
+const tel = phoneHref(site);
 const posts = await getListedPosts();
-const hasNext = posts.length > POSTS_PER_PAGE;
+const fmtDate = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 ---
 
-<BaseLayout
-  title="News | The Latest in Vet Care in Newnan, GA | Southern Crescent Equine Services"
-  titleTemplate="full"
-  description="Stay Updated With The Latest News And Information In Veterinary Care In Newnan, GA | Southern Crescent Equine Services. We Make Sure You're In The Know With Relevant And Informative Articles!"
->
-  <PageHeader title="Blog" />
-  <div class="general-section">
-    <div class="container w-container">
-      <BlogList posts={posts.slice(0, POSTS_PER_PAGE)} nextUrl={hasNext ? `${BLOG_BASE}/page/2/` : undefined} />
-    </div>
-  </div>
-  <CtaSection />
-  <LocationSection />
+<BaseLayout title={"News | The Latest in Vet Care in Cape Coral, FL I Morgan Veterinary Practice"} titleTemplate="full" description={"Stay Updated With The Latest News And Information In Veterinary Care in Cape Coral, FL. We Make Sure You're In The Know With Relevant And Informative Articles!"} wfPage="62335b18297eba1c5a844614">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1 class="page-title">Blog</h1></div>
+<img src="/images/pages/blog/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/blog/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="b563ddbf-fe0c-0b88-df50-65fc9ca07bc5" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="blog-posts template-2 w-dyn-list">
+<div role="list" class="grid-2-columns w-dyn-items">
+{posts.map((p) => (
+<div data-w-id="13a3cbd0-a6c0-0233-f934-54ecbcda38ed" role="listitem" class="card blog-post w-dyn-item">
+<a href={postHref(p)} class="blog-post-wrapper w-inline-block">
+{p.data.postThumbnail && <Image src={p.data.postThumbnail} alt="" widths={[500, 800]} sizes="(max-width: 767px) 100vw, 45vw" class="blog-post-image" />}
+<div class="card-content">
+<div class="blog-post-date">{fmtDate(p.data.pubDate)}</div>
+<h3 class="blog-post-title">{p.data.name}</h3>
+<p>{p.data.postSummary}</p>
+<div class="read-more-wrap">
+<div class="read-more-link">Read More</div>
+<img src="/images/site/large-arrow-icon.svg" alt="" class="arrow-large" /></div></div></a></div>
+))}</div></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/blog/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/blog/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/blog/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/blog/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
 </BaseLayout>

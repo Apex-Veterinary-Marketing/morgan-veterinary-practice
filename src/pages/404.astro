@@ -1,28 +1,21 @@
 ---
-// 404 — the live Webflow 404 page: no header or footer, logo, "404", a short
-// message, Back To Home and the gallery-dog drawing (styled by styles/site.css). The logo isn't a
-// link. Webflow also serves this page for /search (the site has no search page).
+// 404 — the live Webflow site's 404 page: Webflow's default utility page (no header or footer), the
+// "page not found" drawing, "Page Not Found" and one line of copy. Styles = webflow.css's
+// .utility-page-* rules (not in the ported site.css because no live content page uses them).
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getSiteInfo } from "../lib/data/site";
-
-const site = await getSiteInfo();
 ---
 
 <BaseLayout title="Not Found" titleTemplate="full" noindex bare breadcrumb={false}>
-  <div class="_404">
-    <div class="_404-logo">
-      {site.logoColor && <img src={site.logoColor} alt="" class="logo" />}
+  <div class="utility-page-wrap">
+    <div class="utility-page-content w-form">
+      <img src="/images/site/page-not-found.svg" alt="" />
+      <h2>Page Not Found</h2>
+      <div>The page you are looking for doesn&#x27;t exist or has been moved</div>
     </div>
-    <div class="container text-center w-container">
-      <h1 class="_404-heading">404</h1>
-      <div class="mt-1">Oops! The page your are looking for doesn't exist.</div>
-      <div class="cti-wrapper"><a href="/" class="button button-white w-button">Back To Home</a></div>
-    </div>
-    <div class="_404-graphic"><img src="/images/site/gallery-dog.png" alt="" width="594" height="267" /></div>
   </div>
 </BaseLayout>
 
 <style>
-  /* The live 404 shows the color logo at full opacity (the header's scroll fade doesn't apply here). */
-  ._404-logo .logo { opacity: 1; }
+  .utility-page-wrap { display: flex; justify-content: center; align-items: center; width: 100vw; max-width: 100%; height: 100vh; max-height: 100%; }
+  .utility-page-content { display: flex; flex-direction: column; width: 260px; text-align: center; }
 </style>

@@ -66,3 +66,9 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
     bottom: 18px !important;
   }
 }
+
+/* Rebuild only: a blog post whose body has its own <h1> renders the banner title as <h2 class="blog-title">
+   (one H1 per page). site.css's h2 rule sets Montserrat; the live h1 title inherits Poppins. */
+h2.blog-title {
+  font-family: Poppins, sans-serif;
+}

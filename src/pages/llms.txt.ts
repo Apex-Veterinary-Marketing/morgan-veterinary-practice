@@ -7,20 +7,27 @@
 // something this endpoint can generate; see Plan.md §8.
 import type { APIRoute } from "astro";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllServiceCategories } from "../lib/data/serviceCategories";
-import { getAllServices } from "../lib/data/services";
-import { stripHtml } from "../lib/utils/stripHtml";
 import { BLOG_BASE } from "../lib/data/blog";
+
+const MORGAN_SERVICES: [string, string][] = [
+  ["Wellness Exam", "/services/veterinary-wellness-examinations-in-cape-coral"],
+  ["Vaccinations", "/services/dog-cat-vaccinations-in-cape-coral"],
+  ["Heartworm Testing", "/services/pet-heartworm-testing-in-cape-coral"],
+  ["Ultrasounds", "/services/veterinary-ultrasounds-in-cape-coral"],
+  ["Dermatology", "/services/pet-allergy-testing-in-cape-coral"],
+  ["Diagnostic Laboratory", "/services/pet-laboratory-diagnostics-in-cape-coral"],
+  ["Emergency Vet Care", "/services/emergency-vet-care-in-cape-coral"],
+  ["Dental Cleaning", "/services/dental-care/pet-dental-cleaning-in-cape-coral"],
+  ["Teeth Extractions", "/services/dental-care/pet-teeth-extractions-in-cape-coral"],
+  ["Dental Surgery", "/services/dental-care/pet-dental-surgery-in-cape-coral"],
+  ["Spay & Neuter", "/services/surgery/spay-neuter-cape-coral"],
+];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!;
   const url = (path: string) => new URL(path, base).href;
 
-  const [siteInfo, categories, services] = await Promise.all([
-    getSiteInfo(),
-    getAllServiceCategories(),
-    getAllServices(),
-  ]);
+  const siteInfo = await getSiteInfo();
 
   const lines: string[] = [];
   lines.push(`# ${siteInfo.practiceName}`);
@@ -35,27 +42,18 @@ export const GET: APIRoute = async ({ site }) => {
 
   lines.push("## Pages");
   lines.push(`- [Home](${url("/")})`);
-  lines.push(`- [Meet the Team](${url("/meet-the-team")})`);
-  lines.push(`- [Services](${url("/services")})`);
-  lines.push(`- [FAQ](${url("/faq")})`);
-  lines.push(`- [Contact](${url("/general-information-request")})`);
+  lines.push(`- [About Us](${url("/about-us")})`);
+  lines.push(`- [Meet Our Team](${url("/meet-the-team")})`);
+  lines.push(`- [Photo Gallery](${url("/gallery")})`);
+  lines.push(`- [All Services](${url("/veterinary-services-in-cape-coral")})`);
+  lines.push(`- [Contact Us / Book Appointment](${url("/contact-us")})`);
   lines.push(`- [Blog](${url(BLOG_BASE)})`);
   lines.push("");
 
-  if (categories.length > 0) {
-    lines.push("## Services");
-    for (const category of categories) {
-      const inCategory = services.filter((s) => s.data.serviceCategory.some((ref) => ref.id === category.id));
-      if (inCategory.length === 0) continue;
-      lines.push(`### ${category.data.name}`);
-      for (const service of inCategory) {
-        const name = service.data.customName || service.data.name;
-        const summary = service.data.metaDescription || service.data.featuredText;
-        lines.push(`- [${name}](${url(`/services/${service.id}`)})${summary ? `: ${stripHtml(summary)}` : ""}`);
-      }
-    }
-    lines.push("");
-  }
+  // Morgan: the service pages are static pages (as on live), not a services collection.
+  lines.push("## Services");
+  for (const [name, path] of MORGAN_SERVICES) lines.push(`- [${name}](${url(path)})`);
+  lines.push("");
 
   const body = lines.join("\n").trimEnd() + "\n";
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

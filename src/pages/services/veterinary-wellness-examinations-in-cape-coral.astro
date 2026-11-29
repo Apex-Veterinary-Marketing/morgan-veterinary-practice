@@ -1,0 +1,126 @@
+---
+// /services/veterinary-wellness-examinations-in-cape-coral — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../../lib/data/site";
+import { phoneHref } from "../../lib/utils/phone";
+import img_cat3_200 from "../../assets/pages/services-veterinary-wellness-examinations-in-cape-coral/cat3-200.png";
+import img_preventive_care_exams from "../../assets/pages/services-veterinary-wellness-examinations-in-cape-coral/preventive-care-exams.png";
+import img_preventive_care_exams2 from "../../assets/pages/services-veterinary-wellness-examinations-in-cape-coral/preventive-care-exams2.png";
+import img_morgan_map from "../../assets/pages/services-veterinary-wellness-examinations-in-cape-coral/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"High-Quality Pet Examinations in Cape Coral |  Morgan Veterinary Practice"} titleTemplate="full" description={"We Offer Routine Examinations in Cape Coral Which Are Essential To Preventative Pet Care. Call And Make An Appointment. Call Us Today!"} wfPage="62335b18297eba0abb8446d0">
+<div class="main-wrapper">
+<div class="page-header service-4">
+<div class="page-wrapper">
+<div class="page-pre-title">we are here to help</div>
+<h1 class="page-title">Pet Examinations</h1>
+<div class="services-cta">
+<a href="/contact-us" class="button button-cta w-button">Book Appointment</a></div></div>
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/services-hero-top-texas.svg" alt="" class="palms" />
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" />
+<div class="fade-out-block"></div></div>
+<div class="generic-section">
+<div class="container">
+<div class="services-content-wrapper">
+<div class="services-submenu">
+<h2 class="sidebar-title">Our Services</h2>
+<div>
+<a href="/services/veterinary-wellness-examinations-in-cape-coral" aria-current="page" class="submenu-link w--current">Wellness Exams</a>
+<a href="/services/dog-cat-vaccinations-in-cape-coral" class="submenu-link">Vaccinations</a>
+<a href="/services/surgery/spay-neuter-cape-coral" class="submenu-link">Spay &amp; Neuter</a>
+<a href="/services/dental-care/pet-dental-cleaning-in-cape-coral" class="submenu-link">Dental Cleanings</a>
+<a href="/veterinary-services-in-cape-coral" class="submenu-link">All Services</a></div>
+<Image src={img_cat3_200} alt="" class="side-animal-on-top sid-animal-on-top-cat3" /></div>
+<div class="services-content">
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<h2 class="section-title">Preventive Pet Care Exams<span class="title-location-span"> in Cape Coral, FL</span></h2>
+<div class="pre-title"><strong>ALSO SERVING McGregor, Fort Myers and more</strong></div>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<p>At Morgan Veterinary Practice, we will provide your pet with the best possible comprehensive physical exam in Cape Coral. We will review every aspect of your pet’s health from the ears to the tail. Your pet will receive a full preventive care exam because we know how important it is to catch any potential issues as early as possible.</p></div>
+<Image src={img_preventive_care_exams} alt="" widths={[500, 800, 1080, img_preventive_care_exams.width]} sizes="(max-width: 479px) 82vw, (max-width: 767px) 83vw, (max-width: 991px) 84vw, (max-width: 1279px) 55vw, 644px" class="service-content-image" /></div>
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<div class="pre-title">what to expect</div>
+<h2 class="section-title">Our Preventive Care Exams in Cape Coral Include:</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<ul role="list">
+<li>Comprehensive Ophthalmic Examination for Signs of Cataracts, Glaucoma, Infections and Allergies</li>
+<li>Full Body Examination to Assess Weight, Muscle Tone and Gait Analysis</li>
+<li>Heart and Lung Tests for Murmurs, Irregular Beats, and Clarity</li>
+<li>In-House Blood Work, Urinalysis, and Fecal Analysis</li>
+<li>Oral Evaluation for Infection, Tartar, Inflammation, Fractured Teeth</li></ul></div>
+<Image src={img_preventive_care_exams2} alt="" widths={[500, 800, 1080, img_preventive_care_exams2.width]} sizes="(max-width: 479px) 82vw, (max-width: 767px) 83vw, (max-width: 991px) 84vw, (max-width: 1279px) 55vw, 644px" class="service-content-image" /></div>
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<div class="pre-title">frequently asked question<br /></div>
+<h2 class="section-title">Why Is Preventive Care So Important?</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<p>Preventive appointments allow us to catch potential issues like tumors, skin infections, parasites, and other issues early. In turn, this helps you save time and money by avoiding complications and ensuring your pets stay healthy all year long. The American Veterinary Medical Association (AVMA) suggests an annual preventive care check-up for your pet. Schedule yours today by calling <a href={tel}>(239) 471-0501.</a><br /></p></div></div>
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<h2 class="section-title">Do You Offer Second Opinions?</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<p>Yes! If you would like a second opinion about any issues regarding your pet just contact us for a consultation. Our team will do a full examination of your pet and let you know what we think about their overall health or any specific concerns you may have. Our second opinion consultations are always judgment-free and there is no pressure to proceed with treatment. We want to make sure you feel confident in your choice of care for your loved one, so if you have any questions, don’t hesitate to ask!</p>
+<p>For more information about our preventive pet care exams or to make an appointment with your Cape Coral veterinarian, please call us today at <a href={tel}>(239) 471-0501</a>.<br /></p></div></div></div></div></div></div>
+<div class="closing-section">
+<div class="container container-wide w-container">
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/closing-section.svg" alt="" class="closing-image" /></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/services-veterinary-wellness-examinations-in-cape-coral/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>

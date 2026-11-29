@@ -1,0 +1,127 @@
+---
+// /services/surgery/spay-neuter-cape-coral — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../../../lib/data/site";
+import { phoneHref } from "../../../lib/utils/phone";
+import img_cat1 from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/cat1.png";
+import img_cat2_200 from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/cat2-200.png";
+import img_close_up_owner_holding_cat from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/close-up-owner-holding-cat.jpg";
+import img_close_up_smiley_girl_dog from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/close-up-smiley-girl-dog.jpg";
+import img_cats from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/cats.jpg";
+import img_morgan_map from "../../../assets/pages/services-surgery-spay-neuter-cape-coral/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"High-Quality Spay & Neuter in Cape Coral I Morgan Veterinary Practice"} titleTemplate="full" description={"Looking For Spay Or Neuter Services In Cape Coral? We've Got You Covered! We Offer Low-Cost Veterinary Services. Call Us Today!"} wfPage="62335b18297eba1df58446c2">
+<div class="main-wrapper">
+<div class="page-header service-19">
+<div class="page-wrapper">
+<div class="page-pre-title">we are here to help</div>
+<h1 class="page-title">Spay &amp; Neuter</h1>
+<div class="services-cta">
+<a href="/contact-us" class="button button-cta w-button">Book Appointment</a></div></div>
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/services-hero-top-texas.svg" alt="" class="palms" />
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" />
+<div class="pattern"></div>
+<Image src={img_cat1} alt="" class="cat-breaking" />
+<div class="fade-out-block"></div></div>
+<div class="generic-section">
+<div class="container">
+<div class="services-content-wrapper">
+<div class="services-submenu">
+<h2 class="sidebar-title">Our Services</h2>
+<div>
+<a href="/services/veterinary-wellness-examinations-in-cape-coral" class="submenu-link">Wellness Exams</a>
+<a href="/services/dog-cat-vaccinations-in-cape-coral" class="submenu-link">Vaccinations</a>
+<a href="/services/surgery/spay-neuter-cape-coral" aria-current="page" class="submenu-link w--current">Spay &amp; Neuter</a>
+<a href="/services/dental-care/pet-dental-cleaning-in-cape-coral" class="submenu-link">Dental Cleanings</a>
+<a href="/veterinary-services-in-cape-coral" class="submenu-link">All Services</a></div>
+<Image src={img_cat2_200} alt="" class="side-animal-on-top side-animal-on-top-cat2" /></div>
+<div class="services-content">
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<h2 class="section-title">Spay And Neuter Services in Cape Coral, FL</h2>
+<div class="pre-title"><strong>ALSO SERVING McGregor, Fort Myers and more</strong></div>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<p>Are you curious about the right time to spay or neuter your pet? Pets can be spayed or neutered as young as twelve to sixteen weeks. When you bring your pet in for an appointment, we will help you determine the best timing.</p>
+<p>Allow us to spay or neuter your furry family member to help them live a longer and healthier life. Spaying or neutering services in Cape Coral are readily available, so call us at <a href={tel}>(239) 471-0501</a> to schedule an appointment.</p></div>
+<Image src={img_close_up_owner_holding_cat} alt="" class="service-content-image" /></div>
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<div class="pre-title">what to expect</div>
+<h2 class="section-title">Benefits of Spaying or Neutering Your Pet:</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<ul role="list">
+<li>Removes Heat Cycles, Which Eliminates Related Bleeding, Nervous Behavior, and Whimpering</li>
+<li>Reduces Risk of Common Cancers</li>
+<li>Minimizes Anxious and Aggressive Behavior</li>
+<li>Minimally Invasive Procedure With Two to Three Day Recovery Time</li></ul></div>
+<Image src={img_close_up_smiley_girl_dog} alt="" class="service-content-image" /></div>
+<div class="content-block">
+<div class="compound-title compound-title-left">
+<div class="pre-title">Frequently asked question<br /></div>
+<h2 class="section-title"><strong>What Does it Mean to Spay or Neuter?</strong></h2>
+<div class="section-title-line-divider"></div></div>
+<div class="page-rt w-richtext">
+<p><strong>Spaying</strong> is the process of removing a female animal&#x27;s ovaries and uterus. This procedure serves to eliminate bleeding, discomfort from heat periods, and whimpering. It also reduces anxious behavior and prevents ovarian and uterine cancer.</p>
+<p>‍<strong>Neutering</strong> is the process of removing a male animal&#x27;s testes. This procedure serves to reduce aggressive and anxious behavior and prevents testicular cancer. Studies show that spayed and neutered pets live 18 to 23 percent longer than those who are not.</p>
+<p>We have an exceptional team of veterinarians who have extensive experience performing spay and neuter surgeries. To schedule this quick, minimally-invasive procedure for your pet that requires little downtime, please give us a call at <a href={tel}>(239) 471-0501 </a>today!<br /></p></div></div></div></div></div></div>
+<div class="closing-section">
+<div class="container container-wide w-container">
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/closing-section.svg" alt="" class="closing-image" /></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="cat-wrapper">
+<Image src={img_cats} alt="" class="cat-breaking" /></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/services-surgery-spay-neuter-cape-coral/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>

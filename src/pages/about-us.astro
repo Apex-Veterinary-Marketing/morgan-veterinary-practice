@@ -1,0 +1,83 @@
+---
+// /about-us — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import img_review_us from "../assets/pages/about-us/review-us.jpg";
+import img_morgan_map from "../assets/pages/about-us/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"About Us I Morgan Veterinary Practice"} titleTemplate="full" description={"Dr. Katie Morgan Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."} wfPage="62335b18297eba2f69844611">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1 class="page-title">About Morgan Veterinary Practice</h1></div>
+<img src="/images/pages/about-us/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/about-us/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="page-rt w-richtext">
+<p>At Morgan Veterinary Practice, we strive to deliver personalized quality care at a reasonable cost. Our highly qualified veterinarians and trained staff are passionate about improving and protecting your pet’s health. We emphasize prevention and early detection and provide a caring environment. We know that your pet is a part of your family and we are here to care for your companion through health, illness or injury.</p>
+<p>At our small, full-service veterinary hospital, we provide comprehensive care including medicine, surgery, and dentistry. For more details on each of our services, please follow the links provided at the top of the page.<br /></p>
+<p>We are conveniently located at 1225 NE 8th Street, in Cape Coral, Florida, and serve Cape Coral, and beyond. Request an appointment online or call us at <a href={tel}>(239) 471-0501</a> to schedule your visit today! </p>
+<p>‍</p></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/about-us/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/about-us/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/about-us/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/about-us/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>

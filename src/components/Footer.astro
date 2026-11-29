@@ -8,9 +8,11 @@
 // point at another practice (Life Care Pet Hospital) on live — reported, not changed; the first
 // pill (href "#", "63 reviews") is display:none in site.css, as on live.
 // The second pill reads Morgan's own Google listing (site.googleWidgetId), same id as live.
+// The popup's "What Can We Improve?" form posts to Gravity Form 1065 (src/data/forms.ts).
 import { Image } from "astro:assets";
 import { getSiteInfo } from "../lib/data/site";
 import { phoneHref } from "../lib/utils/phone";
+import { formEndpoints } from "../data/forms";
 import img_puppy_1 from "../assets/pages/footer/puppy-1.png";
 import img_puppy_neutral from "../assets/pages/footer/puppy-neutral.png";
 import img_puppy_sad from "../assets/pages/footer/puppy-sad.png";
@@ -129,21 +131,21 @@ const tel = phoneHref(site);
 <div class="rm-content _3">
 <div class="rm-content-wrapper">
 <div class="w-form">
-<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management">
+<form id="wf-form-Reputation-Management" name="wf-form-Reputation-Management" data-form="reputation-feedback" data-endpoint={formEndpoints["reputation-feedback"]}>
 <div class="rm-modal-header">
 <h2 class="rm-title">What Can We Improve?</h2>
 <div class="rm-tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div></div>
 <div class="rm-form-flex">
 <div class="rm-form-column">
 <div class="field-group">
-<input class="text-field w-input" maxlength="256" name="name" placeholder="Name" type="text" id="name" required /></div>
+<input class="text-field w-input" maxlength="256" name="input_8" placeholder="Name" aria-label="Name" type="text" id="name" required /></div>
 <div class="field-group">
-<input class="text-field w-input" maxlength="256" name="Phone-Number" placeholder="Phone Number" type="text" id="Phone-Number" required /></div>
+<input class="text-field w-input" maxlength="256" name="input_4" placeholder="Phone Number" aria-label="Phone Number" type="text" id="Phone-Number" required /></div>
 <div class="field-group">
-<input class="text-field w-input" maxlength="256" name="email" placeholder="Email" type="email" id="email" required /></div></div>
+<input class="text-field w-input" maxlength="256" name="input_5" placeholder="Email" aria-label="Email" type="email" id="email" required /></div></div>
 <div class="rm-form-column">
 <div class="field-group">
-<textarea placeholder="Message" maxlength="5000" id="Message" name="Message" class="textarea w-input"></textarea></div>
+<textarea placeholder="Message" maxlength="5000" id="Message" name="input_9" aria-label="Message" class="textarea w-input"></textarea></div>
 <input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" /></div></div></form>
 <div class="w-form-done">
 <div>Thank you! Your submission has been received!</div></div>

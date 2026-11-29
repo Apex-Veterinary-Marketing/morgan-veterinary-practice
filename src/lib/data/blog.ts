@@ -16,7 +16,7 @@ export const BLOG_BASE = "/blog";
 export const POSTS_PER_PAGE = 2;
 // The Webflow Blog page's list has a 10-item limit (5 pages of 2); older posts keep their own
 // pages (and sitemap entries) but aren't listed. Undefined = list every post.
-export const BLOG_LIST_LIMIT: number | undefined = 10;
+export const BLOG_LIST_LIMIT: number | undefined = undefined;
 export const postHref = (post: { id: string }) => `${BLOG_BASE}/${post.id}`;
 
 export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {

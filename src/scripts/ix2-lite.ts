@@ -1,4 +1,4 @@
-// Fetch A Vet (from Help Save Pets & Vets, 2026-11-29) — a small player for the live site's own Webflow IX2 interactions.
+// Morgan Veterinary Practice (from Fetch A Vet / Help Save Pets & Vets, 2026-11-29) — a small player for the live site's own Webflow IX2 interactions.
 //
 // The live Webflow site's interactions (scroll slide-ups, button fills, nav/card hovers, FAQ
 // accordions, the "to top" button, logo carousels…) are defined in its webflow.js bundle.

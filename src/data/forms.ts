@@ -46,10 +46,22 @@
 // Leave a key out (or empty) and that form renders GravityFormEmbed's
 // placeholder instead — safe to fill these in one at a time during client
 // intake, never blocks a build.
-export const gravityFormEmbeds: Record<string, string> = {};
+export const gravityFormEmbeds: Record<string, string> = {
+  // Morgan Veterinary Practice — forms on onboarding.apexveterinarymarketing.com, made 2026-11-29 from the
+  // [PRACTICE] templates with the live Webflow forms' fields (Send To = the dev email on purpose: Morgan
+  // shows no practice email; From Name Morgan Veterinary Practice; no conditional logic; audited clean):
+  // 1064 Appointment Request (805: Name*, Phone Type, Phone*, Email Address*, How heard, Current patient,
+  // Reason, 2 dates* + AM/PM, CAPTCHA) on /contact-us; 1065 How'd We Do? (803 without CAPTCHA) — the
+  // footer popup posts to it (formEndpoints below).
+  "appointment-request": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1064" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
+  // The unlinked /how-did-we-do page's feedback step embeds the same How'd We Do? form.
+  "reputation-feedback": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1065" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
+};
 
 export const formEndpoints: Record<string, string | undefined> = {
   "appointment-request": undefined,
   "general-information-request": undefined,
-  "reputation-feedback": undefined,
+  // The footer "What Can We Improve?" popup keeps the live Webflow markup and POSTs multipart to GF's REST
+  // API (inputs named input_<field id> of form 1065: 8 Name, 4 Phone, 5 Email, 9 Message).
+  "reputation-feedback": "https://onboarding.apexveterinarymarketing.com/wp-json/gf/v2/forms/1065/submissions",
 };

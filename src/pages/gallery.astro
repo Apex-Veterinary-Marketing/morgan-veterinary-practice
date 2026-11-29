@@ -1,0 +1,110 @@
+---
+// /gallery — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// (Morgan Veterinary Practice, 2026-11-29, ASTROIZE_KEEP_IX=1): Webflow markup, copy, data-w-id and
+// inline IX start styles kept as-is — styles/site.css styles it, src/scripts/ix2-lite.ts replays the
+// interactions. SEO title/description are live's. Not ported: the hidden (.hide) map embed (LifeCare
+// Pet Hospital's map, template leftover).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import img_gallery2 from "../assets/pages/gallery/gallery2.png";
+import img_gallery1 from "../assets/pages/gallery/gallery1.png";
+import img_6 from "../assets/pages/gallery/6.png";
+import img_team_photo from "../assets/pages/gallery/team-photo.png";
+import img_3 from "../assets/pages/gallery/3.png";
+import img_7 from "../assets/pages/gallery/7.png";
+import img_gallery3 from "../assets/pages/gallery/gallery3.png";
+import img_4 from "../assets/pages/gallery/4.png";
+import img_morgan_map from "../assets/pages/gallery/morgan-map.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"Gallery Photos | Morgan Veterinary Practice in Cape Coral, FL"} titleTemplate="full" description={"When Your Pets Come To  Morgan Veterinary Practice in Cape Coral, We Want Them To Be Comfortable! Check Out Our Amazing Vet Clinic."} wfPage="62335b18297ebad29f844628">
+<div class="main-wrapper">
+<div class="page-header">
+<div class="container">
+<h1 class="heading-7 page-title">Gallery</h1></div>
+<img src="/images/pages/gallery/sectionbg.svg" alt="" class="waves-divider" />
+<img src="/images/pages/gallery/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div>
+<div class="home-meet-gallery about-gallery about-gallery-reverse">
+<div class="home-meet-gallery-column">
+<div class="home-meet-gallery-row">
+<div class="home-meet-gallery-column-2-full">
+<a href="#" class="w-inline-block w-lightbox">
+<Image src={img_gallery2} alt="" widths={[500, 800, 1080, img_gallery2.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 46vw, 534px" class="home-meet-gallery-image home-meet-gallery-image-2" /></a></div></div>
+<div class="home-meet-gallery-row home-meet-gallery-row-bottom">
+<div class="home-meet-gallery-column-2">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_gallery1} alt="" widths={[500, 800, 1080, img_gallery1.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 21vw, 251px" class="home-meet-gallery-image" /></a></div>
+<div class="home-meet-gallery-column-2">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_6} alt="" widths={[500, 800, 1080, img_6.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 21vw, 251px" class="home-meet-gallery-image" /></a></div></div></div>
+<div class="home-meet-gallery-column">
+<a href="#" class="lightbox-link w-inline-block w-lightbox">
+<Image src={img_team_photo} alt="" widths={[500, 800, 1080, img_team_photo.width]} sizes="(max-width: 767px) 95vw, (max-width: 1279px) 46vw, 534px" class="home-meet-gallery-image home-meet-gallery-image-large" /></a></div></div>
+<div class="home-meet-gallery about-gallery">
+<div class="home-meet-gallery-column">
+<div class="home-meet-gallery-row">
+<div class="home-meet-gallery-column-2">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_3} alt="" widths={[500, 800, 1080, img_3.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 21vw, 251px" class="home-meet-gallery-image home-meet-gallery-image-2" /></a></div>
+<div class="home-meet-gallery-column-2">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_7} alt="" widths={[500, 800, 1080, img_7.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 21vw, 251px" class="home-meet-gallery-image" /></a></div></div>
+<div class="home-meet-gallery-row home-meet-gallery-row-bottom">
+<div class="home-meet-gallery-column-2-full">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_gallery3} alt="" widths={[500, 800, 1080, img_gallery3.width]} sizes="(max-width: 767px) 100vw, (max-width: 1279px) 46vw, 534px" class="home-meet-gallery-image home-meet-gallery-image-2" /></a></div></div></div>
+<div class="home-meet-gallery-column">
+<a href="#" class="gallery-lightbox-link w-inline-block w-lightbox">
+<Image src={img_4} alt="" widths={[500, 800, 1080, img_4.width]} sizes="(max-width: 767px) 95vw, (max-width: 1279px) 46vw, 534px" class="home-meet-gallery-image home-meet-gallery-image-large" /></a></div></div></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/gallery/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/gallery/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/gallery/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
+</BaseLayout>
