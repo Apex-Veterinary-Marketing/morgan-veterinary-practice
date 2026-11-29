@@ -1,0 +1,47 @@
+---
+// GravityFormIframe (from the Paw Haus Mobile replica) — the agency's Gravity Forms embed (gravityFormEmbeds in src/data/forms.ts): the form's
+// iframe, sized to fit its content. The snippet's gfembed.min.js is dropped because it
+// finds iframes by their position on the page, and the accessibility widget's iframe
+// shifts them; the script below speaks the same postMessage protocol but matches each
+// reply to the iframe that sent it.
+import { gravityFormEmbeds } from "../data/forms";
+
+export interface Props {
+  formId: string; // key into gravityFormEmbeds
+  title: string; // iframe title for screen readers
+  class?: string;
+}
+const { formId, title, class: className } = Astro.props;
+// GF embed code is protocol-relative; force https. loading="lazy" keeps a hidden
+// iframe (the feedback pop-up) from loading until it is shown.
+const snippet = gravityFormEmbeds[formId]
+  ?.trim()
+  .replace(/<script[\s\S]*?<\/script>/gi, "")
+  .replace(/\b(src|href)="(?:https?:)?\/\//g, '$1="https://')
+  .replace("<iframe ", `<iframe title="${title}" loading="lazy" `);
+---
+
+{snippet && <div class:list={["gf-embed", className]} data-gf-embed set:html={snippet} />}
+
+<style>
+  .gf-embed { width: 100%; }
+  .gf-embed :global(iframe) { display: block; width: 100%; border: 0; }
+</style>
+
+<script>
+  // Ask each form page for its height every 500ms and size its iframe to fit.
+  const frames = [...document.querySelectorAll<HTMLIFrameElement>("[data-gf-embed] iframe")];
+  if (frames.length) {
+    window.addEventListener("message", (e) => {
+      if (e.data?.message !== "size") return;
+      const frame = frames.find((f) => f.contentWindow === e.source);
+      const height = parseInt(e.data.height, 10);
+      // A hidden form (the feedback pop-up before it opens) reports no usable height.
+      if (frame && height > 0) {
+        frame.height = String(height);
+        frame.scrolling = "no";
+      }
+    });
+    setInterval(() => frames.forEach((f, i) => f.contentWindow?.postMessage({ message: "size", index: i }, "*")), 500);
+  }
+</script>

@@ -9,7 +9,9 @@
  *
  * Also checks that every tel: link on the site dials ONE number — the one
  * phoneHref() produces (site.callTrackingNumber, else site.phoneNumber). A
- * second number means a link was built by hand and skips call tracking.
+ * second number means a link was built by hand and skips call tracking. A tel: link to
+ * someone else's number (e.g. an emergency hospital on Helpful Links) is marked
+ * data-external-phone and skipped.
  *
  * And that dist/sitemap.xml lists exactly the indexable pages: every built page
  * that isn't noindex, a redirect or the 404 page is in it, and nothing else is.
@@ -46,9 +48,11 @@ let checked = 0;
 for (const file of files) {
   const page = "/" + path.relative(dist, file).split(path.sep).join("/").replace(/index\.html$/, "");
   const html = fs.readFileSync(file, "utf8");
+  // Tags marked data-external-phone (another business's number) aren't the practice's call link.
+  const externalTel = new Set([...html.matchAll(/<a\s[^>]*data-external-phone[^>]*>/g)].map((m) => m[0].match(/href="([^"]+)"/)?.[1]));
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = match[1];
-    if (url.startsWith("tel:")) {
+    if (url.startsWith("tel:") && !externalTel.has(url)) {
       const num = url.slice(4);
       if (!telNumbers.has(num)) telNumbers.set(num, new Set());
       telNumbers.get(num).add(page);

@@ -12,6 +12,7 @@ const doctors = defineCollection({
       mainImage: image().optional(),
       secondaryImage: image().optional(),
       showOnHome: z.boolean().default(false),
+      order: z.number().optional(), // Meet the Team order (live Webflow list = createdOn ascending)
       imageAltText: z.string().optional(),
     }),
 });
@@ -22,6 +23,7 @@ const staff = defineCollection({
     z.object({
       name: z.string(),
       position: z.string().optional(),
+      order: z.number().optional(), // display order on Meet the Team (Webflow "Order")
       image: image().optional(),
       bio: z.string().optional(), // rich text
       imageAltText: z.string().optional(),
@@ -51,6 +53,7 @@ const services = defineCollection({
     z.object({
       name: z.string(),
       customName: z.string().optional(),
+      order: z.number().optional(), // Webflow CMS position; the homepage shows the first 3 featured in this order
       serviceIcon: image().optional(),
       pageHeaderImage: image().optional(),
       contentBlocks: z
@@ -111,6 +114,9 @@ const blog = defineCollection({
       sources: z.array(z.object({ text: z.string(), url: z.string().url() })).default([]),
       featured: z.boolean().default(false),
       monthLabel: z.string().optional(), // legacy display override for the date
+      // Webflow replica: the CMS item's createdOn. The Webflow blog lists sort by it (newest first)
+      // while showing the first-publish date (pubDate), so listings sort by this when it is set.
+      createdOn: z.coerce.date().optional(),
     }),
 });
 
@@ -119,6 +125,7 @@ const testimonials = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      nameLabel: z.string().optional(), // exact byline HTML as the Webflow slider shows it ("- Name -"); falls back to name
       testimonial: z.string(),
       image: image().optional(), // usage optional — slider/card render fine without one
       imageAltText: z.string().optional(),
@@ -139,6 +146,8 @@ const socialLinks = defineCollection({
   schema: z.object({
     icon: z.enum(SOCIAL_ICON_KEYS),
     link: z.string(),
+    order: z.number().optional(), // footer order
+    headerOrder: z.number().optional(), // set = also shown in the header, in this order
   }),
 });
 

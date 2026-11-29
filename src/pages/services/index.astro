@@ -1,28 +1,21 @@
 ---
-// ServicesSidebar mounted 2026-09-17 (direct instruction: every
-// services-related page always carries it). No active category here —
-// this page browses everything.
+// /services — the live Webflow Services page: banner, every service as a .service-link-block
+// card (A–Z by CMS name, components/ServiceLinkGrid.astro), the CTA band and the location block.
+// SEO title and description are the live ones.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import ServiceGrid from "../../components/ServiceGrid.astro";
-import ServicesSidebar from "../../components/ServicesSidebar.astro";
-import { getAllServices } from "../../lib/data/services";
-import bannerGeneric from "../../assets/banner-generic.png";
-
-const services = await getAllServices();
+import PageHeader from "../../components/PageHeader.astro";
+import ServiceLinkGrid from "../../components/ServiceLinkGrid.astro";
+import CtaSection from "../../components/CtaSection.astro";
+import LocationSection from "../../components/LocationSection.astro";
 ---
 
-<BaseLayout title="Our Services" description="Explore our full range of veterinary services.">
-  <PageHeaderBanner heading="Veterinary Services" image={bannerGeneric} />
-  <div class="services-layout">
-    <div class="page-section">
-      <ServiceGrid services={services} />
+<BaseLayout title="Our Services I Southern Crescent Equine Services" titleTemplate="full" description={"Dr. Jason McLendon Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."} breadcrumb="Veterinary Services">
+  <PageHeader title="Veterinary Services" />
+  <div class="general-section">
+    <div class="container w-container">
+      <ServiceLinkGrid icons={false} />
     </div>
-    <ServicesSidebar />
   </div>
+  <CtaSection />
+  <LocationSection />
 </BaseLayout>
-
-<style>
-  .services-layout { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); display: flex; gap: var(--space-xl); align-items: flex-start; flex-wrap: wrap; }
-  .page-section { flex: 1 1 30rem; }
-</style>

@@ -1,0 +1,37 @@
+---
+// The live Webflow "services grid" (Services page, service category pages): one
+// .service-link-block per service — icon, CMS name, "Learn More" — in alphabetical order of the
+// CMS name, as the agency template's Webflow lists sort and show them; Webflow's "No items found."
+// when the category has none (Surgery, Dental Care). Styled by styles/site.css.
+import { getAllServices, getServicesByCategory } from "../lib/data/services";
+
+export interface Props {
+  category?: string; // limit to one service category
+  icons?: boolean; // Southern Crescent: the /services list has no icon wrapper; category pages do
+}
+const { category, icons = true } = Astro.props;
+const services = [...(category ? await getServicesByCategory(category) : await getAllServices())].sort((a, b) =>
+  a.data.name.localeCompare(b.data.name)
+);
+---
+
+<div class="w-dyn-list">
+  {services.length === 0 && <div class="w-dyn-empty"><div>No items found.</div></div>}
+  {services.length > 0 && (
+    <div role="list" class="services-grid w-dyn-items">
+      {services.map((s) => (
+        <div role="listitem" class="w-dyn-item">
+          <a href={`/services/${s.id}`} class="service-link-block w-inline-block">
+            {icons && (
+              <div class="service-link-icon-wrapper">
+                {s.data.serviceIcon && <img src={s.data.serviceIcon.src} alt="" class="graphic-icon service-link-icon" />}
+              </div>
+            )}
+            <h2 class="service-link-heading">{s.data.name}</h2>
+            <div class="button button-color service-link-button">Learn More</div>
+          </a>
+        </div>
+      ))}
+    </div>
+  )}
+</div>

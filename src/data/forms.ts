@@ -46,6 +46,10 @@
 // Leave a key out (or empty) and that form renders GravityFormEmbed's
 // placeholder instead — safe to fill these in one at a time during client
 // intake, never blocks a build.
-export const gravityFormEmbeds: Record<string, string> = {
-  // contact: `<iframe src="https://example.com/embed/contact-form/" title="Contact form" loading="lazy" style="width:100%;border:0;min-height:32rem;"></iframe>`,
+export const gravityFormEmbeds: Record<string, string> = {};
+
+export const formEndpoints: Record<string, string | undefined> = {
+  "appointment-request": undefined,
+  "general-information-request": undefined,
+  "reputation-feedback": undefined,
 };

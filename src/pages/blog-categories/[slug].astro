@@ -1,44 +1,30 @@
 ---
-// CMS-powered: blog posts filtered to one category. Grounded in the real V2
-// export's detail_blog-categories.html — same .blog-posts grid of
-// .blog-posts-card as blog.html, just pre-filtered — reuses
-// BlogGrid/BlogCard rather than inventing new markup. Empty-state message
-// mirrors the export's w-dyn-empty "No items found." fallback.
-//
-// Only categories with at least one published post get a page, so an empty
-// category (vet sites don't use categories; the placeholder file stays for
-// structure) never ships a thin page or a sitemap entry.
+// Blog category — the live Webflow "Blog Categories" template: banner with the
+// category name (a bare h1; no SEO title, so Webflow shows the site name), then its posts
+// (components/BlogList.astro). Noindexed while empty. Southern Crescent's only Webflow category was
+// the template's "Category 1" placeholder (no posts): removed, 301 to /blog/ in public/_redirects. No CTA band or location block.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import BlogGrid from "../../components/BlogGrid.astro";
-import { getAllBlogCategories, getBlogCategoryBySlug } from "../../lib/data/blogCategories";
+import PageHeader from "../../components/PageHeader.astro";
+import BlogList from "../../components/BlogList.astro";
+import { getAllBlogCategories } from "../../lib/data/blogCategories";
 import { getPostsByCategory } from "../../lib/data/blog";
+import { getSiteInfo } from "../../lib/data/site";
 
 export async function getStaticPaths() {
   const categories = await getAllBlogCategories();
-  const withPosts = [];
-  for (const category of categories) {
-    if ((await getPostsByCategory(category.id)).length > 0) withPosts.push(category);
-  }
-  return withPosts.map((category) => ({ params: { slug: category.id }, props: { category } }));
+  return categories.map((category) => ({ params: { slug: category.id }, props: { category } }));
 }
 
 const { category } = Astro.props;
 const posts = await getPostsByCategory(category.id);
+const site = await getSiteInfo();
 ---
 
-<BaseLayout title={category.data.name} description={`${category.data.name} articles`}>
-  <PageHeaderBanner heading={category.data.name} />
-  <div class="page-section">
-    {posts.length > 0 ? (
-      <BlogGrid posts={posts} />
-    ) : (
-      <p class="page-section__empty">No items found.</p>
-    )}
+<BaseLayout title={site.practiceName} titleTemplate="full" description={`${category.data.name} articles from ${site.practiceName} in ${site.cityState}.`} breadcrumb={category.data.name} noindex={posts.length === 0}>
+  <PageHeader title={category.data.name} titleClass="" />
+  <div class="general-section">
+    <div class="container w-container">
+      <BlogList posts={posts} />
+    </div>
   </div>
 </BaseLayout>
-
-<style>
-  .page-section { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); }
-  .page-section__empty { color: var(--text-muted); text-align: center; }
-</style>

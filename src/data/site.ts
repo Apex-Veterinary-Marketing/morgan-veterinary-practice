@@ -74,38 +74,50 @@ export interface SiteInfo {
   // use e.g. ["LocalBusiness", "ProfessionalService"]. A mobile business
   // also sets mobileVet + serviceAreaOfCoverage (→ areaServed).
   businessSchemaType?: string | string[];
+  // Google Tag Manager container id (e.g. "GTM-XXXXXXX"). BaseLayout loads it when set.
+  gtmId?: string;
+  // Thin promo bar above the header (Webflow "info side bar"). Omit to hide it.
+  announcement?: { text: string; linkText?: string; href?: string };
+  // Header "Pet portal" button and For Pet Owners menu item (Webflow navbar).
+  petPortalUrl?: string;
+  // "Order Food and Meds" nav item — the practice's online pharmacy.
+  pharmacyUrl?: string;
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Morgan Veterinary Practice (Cape Coral FL) — from the live Webflow site (site
+// 62335b18297eba2157844609), 2026-11-29. No Practice Information CMS collection: everything is
+// static markup. The site shows (239) 471-0501 and every call link dials that same number
+// (+12394710501) — no separate tracking number on live. No email shown on live.
+// googleWidgetId / googleReviewsLink: the live floating pill's own values (Morgan's listing).
+// Live leftovers NOT used here: the reputation popup's Google/Facebook/Yelp links and the hidden
+// map embed belong to LifeCare Pet Hospital (template copy) — reported to the PM.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  practiceName: "Morgan Veterinary Practice",
+  phoneNumber: "(239) 471-0501",
+  callTrackingNumber: "+12394710501",
+  address: "1225 NE 8th St",
+  addressLine2: "Cape Coral, FL 33909",
+  addressLocality: "Cape Coral",
+  addressRegion: "FL",
+  postalCode: "33909",
+  showStreetAddress: true,
+  businessSchemaType: "VeterinaryCare",
+  bookingUrl: "/contact-us",
+  bookingLabel: "Book Appointment",
+  businessDescription:
+    "Morgan Veterinary Practice is a full-service, owner-operated animal hospital in Cape Coral, Florida, led by Dr. Katie Morgan.",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday"], opens: "07:30", closes: "18:00" },
+    { dayOfWeek: ["Saturday"], opens: "07:30", closes: "16:00" },
+  ],
+  hours:
+    "<p>Sunday: Closed<br>Monday - Tuesday: 7:30am-6pm<br>Wednesday: Closed<br>Thursday - Friday : 7:30-6pm<br>Saturday: 7:30-4pm</p>",
+  googleReviewsLink:
+    "https://www.google.com/search?q=morgan+veterinary+practice&rlz=1C1ALOY_esDO1085DO1085&oq=Morgan+Veterinary+Practice&gs_lcrp=EgZjaHJvbWUqBwgAEAAYgAQyBwgAEAAYgAQyBwgBEAAYgAQyBwgCEAAYgAQyBwgDEAAYgAQyCAgEEAAYFhgeMggIBRAAGBYYHjIGCAYQRRg8MgYIBxBFGDzSAQc3MjFqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8#lrd=0x88db46aabb1de683:0xa79784ecf2b23ef7,3,,,,",
+  googleRating: 4.8,
+  googleWidgetId: "ChIJg-Ydu6pG24gR9z6y8uyEl6c",
+  cityState: "Cape Coral, FL",
+  url: "https://www.morganveterinarypractice.com",
+  logoColor: "/images/pages/header/morgan-logo.svg",
+  gtmId: "GTM-5PL2QM2",
 };

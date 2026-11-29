@@ -1,99 +1,151 @@
 ---
-// Homepage. Not grounded in a staged real-markup reference (the V2
-// homepage export wasn't part of the files read for this build) — section
-// choice/order is a reasonable generic default (Hero → About Us → featured
-// services → Why Choose Us → testimonials → CTA → location), easy to
-// reorder per client. About Us added 2026-09-08, directly beneath Hero
-// per direct instruction. ReviewsBand no longer lives here — it's mounted
-// site-wide via Footer.astro (also 2026-09-08). Testimonials are
-// CMS-powered (testimonials collection, also 2026-09-08) rather than a
-// hardcoded prop array. See Skeleton-Build-Spec.md §5/§6.
+// /index — the live Webflow homepage (div.main-wrapper), converted by
+// webflow-migrations/_tools/astroize.py with ASTROIZE_KEEP_IX=1: markup, ids, class names and the
+// data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
+// src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
+// Live quirks kept: the "Under construction / Coming soon" gallery tile; the address, "Follow Us" and
+// "Write A Review" links are href "#" on live. Not ported: the hidden (.hide) map embed,
+// which shows LifeCare Pet Hospital's map. The hero background video is self-hosted (public/videos).
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Section from "../components/Section.astro";
-import ServiceGrid from "../components/ServiceGrid.astro";
-import FeatureSplit from "../components/FeatureSplit.astro";
-import TestimonialSlider from "../components/TestimonialSlider.astro";
-import CtaBand from "../components/CtaBand.astro";
-import LocationSection from "../components/LocationSection.astro";
-import BeforeYourVisit from "../components/BeforeYourVisit.astro";
-import { getFeaturedServices } from "../lib/data/services";
+import { Image } from "astro:assets";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllTestimonials } from "../lib/data/testimonials";
-import { visitTips } from "../data/visit-tips";
-import bannerGeneric from "../assets/banner-generic.png";
+import { phoneHref } from "../lib/utils/phone";
+import img_dr_katie_morgan from "../assets/pages/index/dr-katie-morgan.png";
+import img_review_us from "../assets/pages/index/review-us.jpg";
+import img_morgan_map from "../assets/pages/index/morgan-map.jpg";
 
 const site = await getSiteInfo();
-const featuredServices = await getFeaturedServices();
-const testimonials = await getAllTestimonials();
+const tel = phoneHref(site);
 ---
 
-<BaseLayout title={`${site.practiceName} | Veterinary Care`} titleTemplate="full" description={`Compassionate veterinary care from ${site.practiceName}.`}>
-  <Hero
-    eyebrow="Welcome to"
-    heading={site.practiceName}
-    subheading="Compassionate, comprehensive care for every stage of your pet's life."
-    ctaText={site.bookingLabel || "Book Now"}
-    ctaHref={site.bookingUrl || "/contact-us"}
-    secondaryCtaText="Our Services"
-    secondaryCtaHref="/services"
-    image={bannerGeneric}
-  />
+<BaseLayout title={"High-Quality Vet Hospital in Cape Coral, FL I Morgan Veterinary Practice"} titleTemplate="full" description={"Did You Search For \"Vet Near Me\"? We've Got You Covered. Morgan Veterinary Practice Has Quality Vet Care in Cape Coral."} breadcrumb={"Home"} wfPage="62335b18297ebad1c384460c">
+<div class="main-wrapper">
+<div class="home-hero">
+<div data-poster-url="/videos/hero-video-poster.jpg" data-video-urls="/videos/hero-video.mp4,/videos/hero-video.webm" data-autoplay="true" data-loop="true" data-beta-bgvideo-upgrade="false" class="home-hero-video-background w-background-video w-background-video-atom"><video id="b72a4ae6-3488-031b-d453-3f6f9a4c2f8a-video" autoplay="" loop="" style="background-image:url(&quot;/videos/hero-video-poster.jpg&quot;)" muted="" playsinline="" data-object-fit="cover"><source src="/videos/hero-video.mp4" /><source src="/videos/hero-video.webm" /></video>
+<div class="hero-wrapper">
+<div class="hero-content">
+<img src="/images/pages/index/sectionbg.svg" alt="" class="waves-divider" />
+<h1 class="heading-4 page-title">Morgan Veterinary Practice</h1>
+<div class="slide-in">Cape Coral, Florida</div>
+<div class="hero-cta-wrapper desktop">
+<a href="/contact-us" class="button button-cta hero-button open-book-modal w-button">Schedule Appointment</a></div>
+<div class="hero-cta-wrapper mobile">
+<a href="/contact-us" class="button button-cta hero-button w-button">Schedule Appointment</a></div></div></div>
+<img src="/images/pages/index/sectionbg.svg" alt="" class="waves-divider waves-divider-mobile" /></div></div>
+<div data-w-id="3fd4eb90-2fb2-0471-375b-7fb912625ce1" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">Owner-Operated with a Great Team</div>
+<h2 class="section-title slide-in-2">Your Cape Coral Veterinarian</h2></div>
+<div class="section-tagline slide-in-3">We are a full-service animal hospital in Cape Coral. We understand that your pet is an integral member of your family, and as a result, we are devoted to practicing compassionate and contemporary medicine. We treat your pet like they are one of our own using the latest technology for a high-touch, high-care experience.</div>
+<div class="gallery-grid mt">
+<div class="gallery-coming-soon">
+<div class="under-construction">Under construction</div>
+<div class="text-block-5">Coming soon</div></div>
+<div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197f0-c384460c" class="gallery-grid-item">
+<div class="gallery-grid-image _1"></div></div>
+<div class="gallery-grid-item">
+<div class="gallery-grid-image _2"></div></div>
+<div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197f4-c384460c" class="gallery-grid-item">
+<div class="gallery-grid-image _3"></div></div>
+<div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197f6-c384460c" class="gallery-grid-item">
+<div class="gallery-grid-image _4"></div></div>
+<div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197f8-c384460c" class="gallery-grid-item">
+<div class="gallery-grid-image _5"></div></div>
+<div class="gallery-grid-item">
+<div class="gallery-grid-image _6"></div></div>
+<div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197fc-c384460c" class="gallery-grid-item">
+<div class="gallery-grid-image _7"></div></div></div>
+<div class="home-meet-social-wrapper">
+<a href="https://www.facebook.com/lifecarepethospital/" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div>
+<div class="closing-section">
+<div class="container container-wide w-container">
+<img src="/images/pages/index/closing-section.svg" alt="" class="closing-image" /></div></div>
+<div class="home-sevices-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-2">Veterinary Services <span class="section-title-small">in Cape Coral, Florida</span></h2></div>
+<div class="featured-services-wrapper slide-in-3">
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-emergency.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">In-House Diagnostics</h3>
+<p class="featured-service-box-text">We understand that every second counts in an emergency situation. Our staff is fully equipped, capable, and will meet you at the door to help.</p>
+<a href="/services/pet-laboratory-diagnostics-in-cape-coral" class="button button-outline w-button">Learn More</a></div>
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-dental-care.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">Dental Care</h3>
+<p class="featured-service-box-text">Regular dental cleanings are important in maintaining your pet’s teeth as well as their overall health.</p>
+<a href="/services/dental-care/pet-dental-cleaning-in-cape-coral" class="button button-outline w-button">Learn More</a></div>
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-value-healthcare.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">Preventive Care</h3>
+<p class="featured-service-box-text">When a baby kitten or puppy is born, its immune system is not yet mature; and therefore, they are vulnerable to infection. Vaccinations reduce that risk drastically.</p>
+<a href="/services/veterinary-wellness-examinations-in-cape-coral" class="button button-outline w-button">Learn More</a></div></div></div></div>
+<div class="generic-section">
+<div class="coming-soon-wrapper">
+<div class="container">
+<div class="meet-section-wrapper">
+<div class="meet-section-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">HIGH-QUALITY VETERINARY MEDICINE</div>
+<h2 class="section-title">Meet Dr. Katie Morgan</h2></div>
+<div class="section-tagline section-tagline-left">Born and raised in Texas, Dr. Katie Morgan earned her Bachelors of Science degree from Texas A&amp;M majoring in Animal Science in the year 2007. She attended Ross University, School of Veterinary Medicine, and graduated in 2011.</div>
+<div class="cta-wrapper">
+<a href="/meet-the-team" class="button w-button">More About Dr. Katie Morgan</a></div></div>
+<div class="meet-section-image-wrapper slide-right-1">
+<Image src={img_dr_katie_morgan} alt="" widths={[500, 800, 1080, img_dr_katie_morgan.width]} sizes="(max-width: 1000px) 100vw, 1000px" class="meet-section-image" /></div></div></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Cape Coral, FL?</div>
+<h2 class="section-title">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center hide-on-mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div>
+<div class="cta-wrapper cta-wrapper-center mobile">
+<a href="/contact-us" class="button button-cta w-button">Request Appointment</a></div></div></div>
+<img src="/images/pages/index/wave.svg" alt="wave background" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/index/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="generic-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Call Or Visit Us Today!</h2>
+<div class="section-title-line-divider"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(239) 471-0501</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>1225 NE 8th St<br />Cape Coral, FL 33909</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<div>
+<div>Sunday: Closed<br />Monday - Tuesday: 7:30am-6pm <br />Wednesday: Closed<br />Thursday - Friday : 7:30-6pm <br />Saturday: 7:30-4pm<br /></div></div></div>
+<div class="location-info-block hide">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="#" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div></div></div>
+<div class="location-column location-column-map">
 
-  <div data-reveal>
-    <FeatureSplit heading="About Us" ctaText="Meet the Team" ctaHref="/meet-the-team">
-      <p>A short introduction to the practice goes here — replace with real client copy about who you are, how long you've served the area, and what pet owners can expect.</p>
-    </FeatureSplit>
-  </div>
-
-  {featuredServices.length > 0 && (
-    <div data-reveal>
-      <Section tone="soft">
-        <h2 class="home-heading">Our Services</h2>
-        <ServiceGrid services={featuredServices} />
-      </Section>
-    </div>
-  )}
-
-  <div data-reveal>
-    <FeatureSplit heading="Why Choose Us" ctaText="Our Services" ctaHref="/services" reverse>
-      <p>A short paragraph about the practice's approach to care goes here — replace with real client copy.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <Section tone="soft">
-      <BeforeYourVisit tips={visitTips} />
-    </Section>
-  </div>
-
-  <div data-reveal>
-    {/* dark tone, added with Section (2026-09-21) — proves the tone system's
-       heading/link contrast fix on a real page; also closes a real gap this
-       block had (every other home section has an intro heading, this
-       didn't). "alt" tone is Section's other dark option, meant for a
-       section with a real background image behind it — nothing on this
-       page needs that yet (see Plan.md item A4), so it isn't demoed here. */}
-    <Section tone="dark">
-      <h2 class="home-heading">What Our Clients Say</h2>
-      <TestimonialSlider
-        testimonials={testimonials.map((t) => ({
-          name: t.data.name,
-          testimonial: t.data.testimonial,
-          image: t.data.image,
-          imageAltText: t.data.imageAltText,
-        }))}
-      />
-    </Section>
-  </div>
-
-  <CtaBand heading="Ready to schedule a visit?" />
-
-  <div data-reveal>
-    <LocationSection />
-  </div>
+<Image src={img_morgan_map} alt=""  /></div></div></div></div></div>
 </BaseLayout>
-
-<style>
-  .home-heading { text-align: center; margin: 0 0 var(--space-lg); }
-</style>

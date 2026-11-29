@@ -1,31 +1,28 @@
 ---
-// With no published posts yet (a new site before its first automated post),
-// the page shows a "coming soon" note instead of an empty grid.
+// Blog — the live Webflow page: the post list, newest first, 2 per page
+// (components/BlogList.astro). Later pages are /blog/page/N/.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import BlogGrid from "../../components/BlogGrid.astro";
-import { getAllPosts } from "../../lib/data/blog";
+import PageHeader from "../../components/PageHeader.astro";
+import BlogList from "../../components/BlogList.astro";
+import { BLOG_BASE, POSTS_PER_PAGE, getListedPosts } from "../../lib/data/blog";
+import CtaSection from "../../components/CtaSection.astro";
+import LocationSection from "../../components/LocationSection.astro";
 
-const posts = await getAllPosts();
+const posts = await getListedPosts();
+const hasNext = posts.length > POSTS_PER_PAGE;
 ---
 
-<BaseLayout title="Our Blog" description="News and articles from our practice.">
-  <PageHeaderBanner heading="Our Blog" />
-  <div class="page-section">
-    {posts.length > 0 ? (
-      <BlogGrid posts={posts} />
-    ) : (
-      <div class="blog-coming-soon">
-        <h2 class="blog-coming-soon__heading">New articles coming soon</h2>
-        <p class="blog-coming-soon__text">We're putting together pet care tips and news from our team. Check back soon.</p>
-      </div>
-    )}
+<BaseLayout
+  title="News | The Latest in Vet Care in Newnan, GA | Southern Crescent Equine Services"
+  titleTemplate="full"
+  description="Stay Updated With The Latest News And Information In Veterinary Care In Newnan, GA | Southern Crescent Equine Services. We Make Sure You're In The Know With Relevant And Informative Articles!"
+>
+  <PageHeader title="Blog" />
+  <div class="general-section">
+    <div class="container w-container">
+      <BlogList posts={posts.slice(0, POSTS_PER_PAGE)} nextUrl={hasNext ? `${BLOG_BASE}/page/2/` : undefined} />
+    </div>
   </div>
+  <CtaSection />
+  <LocationSection />
 </BaseLayout>
-
-<style>
-  .page-section { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); }
-  .blog-coming-soon { max-width: var(--container-max-narrow); margin-inline: auto; padding: var(--space-xl) var(--space-lg); text-align: center; background: var(--solid-bg); border-radius: var(--radius-lg); }
-  .blog-coming-soon__heading { margin: 0 0 var(--space-sm); color: var(--heading); font-family: var(--font-heading); }
-  .blog-coming-soon__text { margin: 0; color: var(--text-muted); }
-</style>

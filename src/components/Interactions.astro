@@ -1,0 +1,166 @@
+---
+// Site-wide behaviour that webflow.js and Webflow interactions provided on the
+// live site, for markup that appears on many pages. Mounted once in BaseLayout.
+//   - Accordions: .accordion-trigger (FAQ, About Us) and .faq-trigger (service
+//     pages) start closed; clicking the header toggles the content.
+//   - Forms: form[data-form] POSTs to its data-endpoint (src/data/forms.ts) and
+//     shows Webflow's .w-form-done / .w-form-fail messages.
+//   - "Bio More" / "Bio Less" (Meet the Team staff cards): a click on .bio-trigger shows the bio
+//     and "Read Less"; the next click hides them again.
+//   - "Career Accordion Open/Close" (Careers): a click on .accordion-link grows .career-description
+//     from 0 to its full height over 500ms and swaps the more/less icons.
+//   - Lightbox: a[data-lightbox] opens the image in Webflow's w-lightbox markup;
+//     links sharing data-lightbox-group step through each other.
+---
+
+<style is:global>
+  .accordion-trigger:not(.is-open) > .accordion-content,
+  .faq-trigger:not(.is-open) > .faq-content { display: none; }
+  .accordion-header,
+  .faq-header { cursor: pointer; }
+  /* Webflow initial states of "Bio More" and "Career Accordion Open". */
+  .bio-trigger:not(.is-open) .bio-content,
+  .bio-trigger:not(.is-open) .bio-less,
+  .bio-trigger.is-open .bio-more { display: none; }
+  .accordion-link .career-description { height: 0; transition: height var(--wf-duration-500) var(--motion-ease); }
+  .accordion-link.is-open .careers-action-more { display: none; }
+  .accordion-link.is-open .careers-action-less { display: block; }
+  /* "Accordion Open/Close": the arrow turns 180° over 500ms. */
+  .accordion-trigger > .accordion-header .accordion-icon { transition: transform var(--wf-duration-500) var(--motion-ease); }
+  .accordion-trigger.is-open > .accordion-header .accordion-icon { transform: rotate(180deg); }
+  /* Webflow's lightbox CSS starts the backdrop and image view transparent; webflow.js faded them in. */
+  .w-lightbox-backdrop,
+  .w-lightbox-backdrop .w-lightbox-view { transition: opacity var(--motion-duration-slow) var(--motion-ease); }
+  .w-lightbox-backdrop.is-open,
+  .w-lightbox-backdrop.is-open .w-lightbox-view { opacity: 1; }
+
+  /* Fetch A Vet's Webflow interactions (scroll slide-ins, flips, hovers, page-load presets) are
+     replayed from the site's own IX2 data by src/scripts/ix2-lite.ts (imported below). */
+</style>
+
+<script>
+  import "../scripts/ix2-lite";
+</script>
+
+<script>
+  // Webflow's toggles, arrows and dots are <div role="button" tabindex="0"> (its own markup, which
+  // site.css styles by element); Enter and Space activate them like a real button.
+  document.addEventListener("keydown", (e) => {
+    const el = e.target as HTMLElement;
+    if ((e.key === "Enter" || e.key === " ") && el.matches?.('div[role="button"], a[role="button"]')) {
+      e.preventDefault();
+      el.click();
+    }
+  });
+
+  // Accordions
+  document.querySelectorAll<HTMLElement>(".accordion-trigger, .faq-trigger").forEach((item) => {
+    const header = item.querySelector<HTMLElement>(":scope > .accordion-header, :scope > .faq-header");
+    if (!header) return;
+    header.setAttribute("role", "button");
+    header.setAttribute("tabindex", "0");
+    header.setAttribute("aria-expanded", "false");
+    const toggle = () => header.setAttribute("aria-expanded", String(item.classList.toggle("is-open")));
+    header.addEventListener("click", toggle); // Enter/Space: the role="button" handler above
+  });
+
+  // "Bio More" / "Bio Less"
+  document.querySelectorAll<HTMLElement>(".bio-trigger").forEach((item) => {
+    item.addEventListener("click", (e) => {
+      e.preventDefault();
+      item.classList.toggle("is-open");
+    });
+  });
+
+  // "Career Accordion Open/Close": height 0 ↔ the content's height (auto once open)
+  document.querySelectorAll<HTMLElement>(".accordion-link").forEach((item) => {
+    const desc = item.querySelector<HTMLElement>(".career-description");
+    if (!desc) return;
+    item.addEventListener("click", (e) => {
+      if ((e.target as Element).closest(".career-description a")) return;
+      e.preventDefault();
+      const open = !item.classList.contains("is-open");
+      desc.style.height = `${open ? 0 : desc.scrollHeight}px`;
+      void desc.offsetHeight;
+      item.classList.toggle("is-open", open);
+      desc.style.height = `${open ? desc.scrollHeight : 0}px`;
+      if (open) desc.addEventListener("transitionend", () => { if (item.classList.contains("is-open")) desc.style.height = "auto"; }, { once: true });
+    });
+  });
+
+  // Forms
+  document.querySelectorAll<HTMLFormElement>("form[data-form]").forEach((form) => {
+    const wrap = form.closest(".w-form");
+    const done = wrap?.querySelector<HTMLElement>(".w-form-done");
+    const fail = wrap?.querySelector<HTMLElement>(".w-form-fail");
+    const submit = form.querySelector<HTMLInputElement>('input[type="submit"]');
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (fail) fail.style.display = "";
+      const endpoint = form.dataset.endpoint;
+      const label = submit?.value;
+      if (submit?.dataset.wait) submit.value = submit.dataset.wait;
+      try {
+        if (!endpoint) throw new Error(`No endpoint configured for form "${form.dataset.form}" (src/data/forms.ts)`);
+        const res = await fetch(endpoint, { method: "POST", body: new FormData(form) });
+        if (!res.ok) throw new Error(`Form endpoint answered ${res.status}`);
+        form.style.display = "none";
+        if (done) done.style.display = "block";
+      } catch (err) {
+        console.error(err);
+        if (fail) fail.style.display = "block";
+      } finally {
+        if (submit && label) submit.value = label;
+      }
+    });
+  });
+
+  // Lightbox
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
+  const open = (start: HTMLAnchorElement) => {
+    const group = start.dataset.lightboxGroup ? links.filter((l) => l.dataset.lightboxGroup === start.dataset.lightboxGroup) : [start];
+    let index = group.indexOf(start);
+    const backdrop = document.createElement("div");
+    backdrop.className = "w-lightbox-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML =
+      '<div class="w-lightbox-content"><div class="w-lightbox-view"><div class="w-lightbox-frame"><figure class="w-lightbox-figure"><img class="w-lightbox-img w-lightbox-image"></figure></div></div>' +
+      (group.length > 1
+        ? '<div role="button" tabindex="0" class="w-lightbox-control w-lightbox-left" aria-label="Previous image"></div><div role="button" tabindex="0" class="w-lightbox-control w-lightbox-right" aria-label="Next image"></div>'
+        : "") +
+      '<div role="button" tabindex="0" class="w-lightbox-control w-lightbox-close" aria-label="Close"></div></div>';
+    const img = backdrop.querySelector("img")!;
+    const show = () => {
+      const thumb = group[index].querySelector("img");
+      img.src = group[index].href;
+      img.alt = thumb?.alt ?? "";
+      backdrop.setAttribute("aria-label", img.alt || "Photo");
+    };
+    const step = (d: number) => { index = (index + d + group.length) % group.length; show(); };
+    const close = () => {
+      backdrop.remove();
+      document.body.classList.remove("has-open-modal");
+      document.removeEventListener("keydown", onKey);
+      start.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft" && group.length > 1) step(-1);
+      if (e.key === "ArrowRight" && group.length > 1) step(1);
+    };
+    backdrop.addEventListener("click", (e) => {
+      const t = e.target as Element;
+      if (t.closest(".w-lightbox-left")) return step(-1);
+      if (t.closest(".w-lightbox-right")) return step(1);
+      if (t !== img) close();
+    });
+    document.addEventListener("keydown", onKey);
+    show();
+    document.body.appendChild(backdrop);
+    requestAnimationFrame(() => backdrop.classList.add("is-open"));
+    document.body.classList.add("has-open-modal");
+    backdrop.querySelector<HTMLButtonElement>(".w-lightbox-close")!.focus();
+  };
+  links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
+</script>

@@ -1,0 +1,23 @@
+---
+// "Secure Your Spot for Outstanding Care!" — the live Webflow Appointment Section component
+// (homepage, service category, doctor and staff pages). It slides in from the bottom (Webflow
+// scroll interaction → data-reveal, 100ms). Styled by styles/site.css.
+import CalendarIcon from "./CalendarIcon.astro";
+import { getSiteInfo } from "../lib/data/site";
+
+const site = await getSiteInfo();
+---
+
+<section class="general-section-new appointment-section">
+  <div class="w-layout-blockcontainer container full-container no-spacing w-container">
+    <div class="div-block-11 vertical-direction" data-reveal data-reveal-delay="100">
+      <h2 class="heading-3 appointment-section">Secure Your Spot for Outstanding Care!</h2>
+      <a href={site.bookingUrl} class="button-light navbar-button mobile appointment-section w-inline-block">
+        <div class="button-with-icon">
+          <div class="svg-embed-color appointment-icon mobile w-embed"><CalendarIcon /></div>
+          <div class="text-block">Schedule Online</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

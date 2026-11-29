@@ -46,3 +46,14 @@ export const REVIEW_LABELS: Record<ReviewPlatformKey, string> = {
   facebook: "Facebook",
   yelp: "Yelp",
 };
+
+// The same icons as icon-font glyphs (Custom Icons / icomoon codepoints), for markup ported from
+// Webflow that renders them as text inside a .ci-font element.
+export const SOCIAL_GLYPHS: Record<SocialIconKey, string> = {
+  linkedin: "\u{e910}",
+  facebook: "\u{e90d}",
+  x: "\u{e913}",
+  instagram: "\u{e90f}",
+  tiktok: "\u{e912}",
+  google: "\u{e90e}",
+};

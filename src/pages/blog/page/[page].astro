@@ -1,0 +1,33 @@
+---
+// Blog, page 2 onward (/blog/page/N/) — same list as /blog, see blog/index.astro.
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import BlogList from "../../../components/BlogList.astro";
+import { BLOG_BASE, POSTS_PER_PAGE, getListedPosts } from "../../../lib/data/blog";
+import CtaSection from "../../../components/CtaSection.astro";
+import LocationSection from "../../../components/LocationSection.astro";
+
+export async function getStaticPaths() {
+  const posts = await getListedPosts();
+  const pages = Math.ceil(posts.length / POSTS_PER_PAGE);
+  return Array.from({ length: Math.max(pages - 1, 0) }, (_, i) => {
+    const page = i + 2;
+    return { params: { page: String(page) }, props: { page, pages, posts: posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE) } };
+  });
+}
+
+const { page, pages, posts } = Astro.props;
+const prevUrl = page === 2 ? `${BLOG_BASE}/` : `${BLOG_BASE}/page/${page - 1}/`;
+const nextUrl = page < pages ? `${BLOG_BASE}/page/${page + 1}/` : undefined;
+---
+
+<BaseLayout title={`Blog — Page ${page}`} description="Stay Updated With The Latest News And Information In Veterinary Care In Newnan, GA | Southern Crescent Equine Services. We Make Sure You're In The Know With Relevant And Informative Articles!" breadcrumb={`Page ${page}`}>
+  <PageHeader title="Blog" />
+  <div class="general-section">
+    <div class="container w-container">
+      <BlogList posts={posts} prevUrl={prevUrl} nextUrl={nextUrl} />
+    </div>
+  </div>
+  <CtaSection />
+  <LocationSection />
+</BaseLayout>

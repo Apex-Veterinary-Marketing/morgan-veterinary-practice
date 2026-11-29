@@ -3,7 +3,7 @@
 // plus whatever the page passes in `schemaGraph`. Page nodes link to the
 // site nodes by @id instead of repeating business details.
 //
-//   WebSite    #website   (with a SearchAction → /search)
+//   WebSite    #website   (no SearchAction: this replica has no /search page)
 //   Business   #business  (@type from site.businessSchemaType; address,
 //                          areaServed, hours, sameAs, booking ReserveAction)
 //
@@ -37,11 +37,7 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
     name: site.practiceName,
     publisher: { "@id": "#business" },
     inLanguage: "en-US",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${abs("/search")}?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
+    // Express Vets North Canton: no SearchAction — the replica has no /search page (the live Webflow site has none).
   };
 
   // getSiteInfo() has already removed the street when it isn't public, so a

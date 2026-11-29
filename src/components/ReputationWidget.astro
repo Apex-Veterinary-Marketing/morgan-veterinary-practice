@@ -18,7 +18,7 @@
 // dialog overflow was split (see that file) so this mascot can overflow
 // past the card's top edge instead of being clipped.
 import Modal from "./Modal.astro";
-import GravityFormEmbed from "./GravityFormEmbed.astro";
+import GravityFormIframe from "./GravityFormIframe.astro";
 import { getSiteInfo } from "../lib/data/site";
 import { REVIEW_ICON_CLASSES, REVIEW_LABELS, type ReviewPlatformKey } from "../lib/icons/social";
 
@@ -89,7 +89,7 @@ const reviewLinks = (
     <div class="reputation-widget__stage" data-rm-stage="negative" hidden>
       <h2 class="reputation-widget__heading">What can we improve?</h2>
       <p class="reputation-widget__tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</p>
-      <GravityFormEmbed formId="reputation-feedback" context="reputation" />
+      <GravityFormIframe formId="reputation-feedback" title="Feedback form" />
     </div>
     </div>
   </div>

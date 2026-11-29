@@ -1,0 +1,39 @@
+---
+// Blog listing — the live Webflow Blog page's .blog-posts list (2 posts per page)
+// with its Previous / Next pagination buttons (styled by styles/site.css).
+// Webflow paginated with ?<id>_page=N; here pages are /blog/, /blog/page/2/, …
+import BlogCard from "./BlogCard.astro";
+import type { CollectionEntry } from "astro:content";
+
+export interface Props {
+  posts: CollectionEntry<"blog">[];
+  prevUrl?: string;
+  nextUrl?: string;
+  emptyText?: string;
+}
+const { posts, prevUrl, nextUrl, emptyText = "No items found." } = Astro.props;
+---
+
+<div class="blog-posts w-dyn-list">
+  {posts.length > 0 ? (
+    <div role="list" class="grid-2 w-dyn-items">
+      {posts.map((post) => <BlogCard post={post} />)}
+    </div>
+  ) : (
+    <div class="w-dyn-empty"><div>{emptyText}</div></div>
+  )}
+  <nav aria-label="List" class="w-pagination-wrapper mt-4">
+    {prevUrl && (
+      <a href={prevUrl} aria-label="Previous Page" class="w-pagination-previous button button-color">
+        <svg class="w-pagination-previous-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)" aria-hidden="true"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M8 10L4 6l4-4"></path></svg>
+        <div class="w-inline-block">Previous</div>
+      </a>
+    )}
+    {nextUrl && (
+      <a href={nextUrl} aria-label="Next Page" class="w-pagination-next button button-color">
+        <div class="w-inline-block">Next</div>
+        <svg class="w-pagination-next-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)" aria-hidden="true"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M4 2l4 4-4 4"></path></svg>
+      </a>
+    )}
+  </nav>
+</div>

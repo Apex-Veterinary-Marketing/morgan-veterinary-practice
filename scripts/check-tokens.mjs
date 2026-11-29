@@ -115,7 +115,9 @@ for (const [file, regions] of regionsByFile) {
 // ---------- rule 5: palette contrast (rules + math live in lib/palette.mjs, shared with generate-palette) ----------
 const contrastResult = evaluate(tokens);
 const rows = contrastResult.rows;
-errors.push(...contrastResult.errors);
+// --no-contrast (package.json check:tokens on Webflow-clone sites): the site keeps the client's existing
+// colors, so palette contrast is reported as a warning instead of failing the check.
+(process.argv.includes("--no-contrast") ? warnings : errors).push(...contrastResult.errors);
 warnings.push(...contrastResult.warnings);
 
 // ---------- report ----------

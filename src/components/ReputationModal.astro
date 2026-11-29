@@ -1,0 +1,225 @@
+---
+// "How'd we do?" reputation funnel — the live Webflow site's .rm-modal markup
+// (styled by styles/site.css). Used two ways, as on Webflow:
+//   - popup (default): mounted once in BaseLayout inside .rm-wrapper; any element
+//     with data-modal-target="reputation-widget" (the "How'd We Do?" links) opens it.
+//   - inline: the /howd-we-do page shows the same card in the page ("exterior").
+// Like → happy pug + review links. Dislike → sad pug + feedback form: the agency's
+// Gravity Form when gravityFormEmbeds["reputation-feedback"] is set, otherwise the
+// Webflow form posting to formEndpoints["reputation-feedback"] (src/data/forms.ts).
+import { getSiteInfo } from "../lib/data/site";
+import GravityFormIframe from "./GravityFormIframe.astro";
+import { formEndpoints, gravityFormEmbeds } from "../data/forms";
+
+export interface Props {
+  inline?: boolean;
+}
+const { inline = false } = Astro.props;
+const site = await getSiteInfo();
+// Fetch A Vet: Google, Facebook (/reviews, one link) and Yelp (write-a-review
+// link), as on the live Webflow popup.
+const reviewLinks = [
+  site.googleReviewsLink && { links: [{ href: site.googleReviewsLink, cls: "" }], icon: "/images/reputation/google-white.svg", name: "Google", wrap: "" },
+  site.facebookReviewsLink && {
+    links: [{ href: site.facebookReviewsLink, cls: "" }],
+    icon: "/images/reputation/facebook-white.svg",
+    name: "Facebook",
+    wrap: "facebook",
+  },
+  { links: [{ href: site.yelpReviewLink ?? "#", cls: "" }], icon: "/images/reputation/yelp-white.svg", name: "Yelp", wrap: "yelp" },
+].filter(Boolean) as { links: { href: string; cls: string }[]; icon: string; name: string; wrap: string }[];
+const R = "/images/reputation";
+const idp = inline ? "rm-page" : "rm";
+---
+
+<div class:list={["rm-modal main", { exterior: inline }]} data-rm role={inline ? undefined : "dialog"} aria-modal={inline ? undefined : "true"} aria-labelledby={`${idp}-title-1`}>
+  {!inline && <div role="button" tabindex="0" class="close" aria-label="Close" data-rm-close>×</div>}
+  {inline && <div class="close" aria-hidden="true">×</div>}
+  <img src={`${R}/pet-neutral.png`} loading="eager" alt="" class="rm-pet neutral" data-rm-pet="neutral" />
+  <img src={`${R}/pet-happy.png`} loading="eager" alt="Pug Happy" class="rm-pet happy" data-rm-pet="happy" />
+  <img src={`${R}/pet-sad.png`} loading="eager" alt="Pug Sad" class="rm-pet sad" data-rm-pet="sad" />
+  <div class="rm-modal-wrapper">
+    <div class="rm-content _1" data-rm-step="1">
+      <div class="rm-content-wrapper">
+        <div class="rm-modal-header"><h2 class="rm-title" id={`${idp}-title-1`}>Tell us how we are doing?</h2></div>
+        <div class="rm-options-flex">
+          <div class="rm-options-column-half">
+            <a href="#" class="rm-options-link-block like w-inline-block" data-rm-action="like">
+              <img src={`${R}/paw-like.svg`} loading="lazy" alt="Like" class="rm-options-image" />
+              <div class="rm-options-description">Like</div>
+              <img src={`${R}/like-hand.svg`} loading="lazy" alt="" class="rm-option-deco-1" />
+              <img src={`${R}/like-heart.svg`} loading="lazy" alt="" class="rm-option-deco-2" />
+              <img src={`${R}/like-star.svg`} loading="lazy" alt="" class="rm-option-deco-3" />
+            </a>
+          </div>
+          <div class="rm-options-column-half">
+            <a href="#" class="rm-options-link-block dislike w-inline-block" data-rm-action="dislike">
+              <img src={`${R}/paw-dislike.svg`} loading="lazy" alt="Dislike" class="rm-options-image" />
+              <img src={`${R}/dislike-cross.svg`} loading="lazy" alt="" class="rm-option-deco-3" />
+              <img src={`${R}/dislike-sad.svg`} loading="lazy" alt="" class="rm-option-deco-2" />
+              <img src={`${R}/dislike-hand.svg`} loading="lazy" alt="" class="rm-option-deco-1" />
+              <div class="rm-options-description">Dislike</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-content _2" data-rm-step="2">
+      <div class="rm-content-wrapper">
+        <div class="rm-modal-header">
+          <h2 class="rm-title">Thank You Hooman!!</h2>
+          <div class="rm-tagline">Can you please be more specific and leave us a review on your preferred platform.</div>
+        </div>
+        <div class="rm-options-flex">
+          {reviewLinks.map((r) => (
+            <div class="rm-options-column-third">
+              {r.links.map((l) => (
+                <a rel="me nofollow noopener" href={l.href} target="_blank" class:list={["rm-social-link-block", l.cls, "w-inline-block"]}>
+                  <div class:list={["rm-social-icon-wrapper", r.wrap]}><img src={r.icon} loading="lazy" alt={r.name} class="rm-social-icon" /></div>
+                  <div class="rm-options-description small">Leave a review on <strong>{r.name} →</strong></div>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="rm-content _3" data-rm-step="3">
+      <div class="rm-content-wrapper">
+        {gravityFormEmbeds["reputation-feedback"] ? (
+          <div class="rm-gf">
+            <div class="rm-modal-header">
+              <h2 class="rm-title">What Can We Improve?</h2>
+              <div class="rm-tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div>
+            </div>
+            <GravityFormIframe formId="reputation-feedback" title="Feedback form" class="rm-gf-embed" />
+          </div>
+        ) : (
+        <div class="reputation-management-form w-form">
+          <form name="Reputation Management" data-form="reputation-feedback" data-endpoint={formEndpoints["reputation-feedback"]}>
+            <div class="rm-modal-header">
+              <h2 class="rm-title">What Can We Improve?</h2>
+              <div class="rm-tagline">Please tell us what we can improve. We love to hear from our clients. Please let us know if there are any areas that you think we could improve upon.</div>
+            </div>
+            <div class="rm-form-flex">
+              <div class="rm-form-column">
+                <div class="field-group-2"><input class="text-field w-input" maxlength="256" name="Name" placeholder="Name" aria-label="Name" type="text" id={`${idp}-Name`} required /></div>
+                <div class="field-group-2"><input class="text-field w-input" maxlength="256" name="Phone-Number" placeholder="Phone Number" aria-label="Phone Number" type="tel" id={`${idp}-Phone-Number`} required /></div>
+                <div class="field-group-2"><input class="text-field w-input" maxlength="256" name="Email" placeholder="Email" aria-label="Email" type="email" id={`${idp}-Email`} required /></div>
+              </div>
+              <div class="rm-form-column">
+                <div class="field-group-2"><textarea placeholder="Message" aria-label="Message" maxlength="5000" id={`${idp}-Message`} name="Message" class="textarea w-input"></textarea></div>
+                <input type="submit" data-wait="Please wait..." class="submit w-button" value="Submit" />
+              </div>
+            </div>
+          </form>
+          <div class="success-message w-form-done" role="status"><div>Thank you! Your submission has been received!</div></div>
+          <div class="error-message w-form-fail" role="alert"><div>Oops! Something went wrong while submitting the form.</div></div>
+        </div>
+        )}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Webflow's close "×" was a div; here it is a button — drop the UA button chrome. */
+  button.close { background: none; border: 0; padding: 0; font-family: inherit; }
+  .rm-gf { width: 100%; }
+  .rm-gf :global(.rm-gf-embed) { margin-top: 1em; text-align: left; }
+  /* Step and pug states (Webflow drove these with interactions). Start state = the IX initial
+     state ("RM Like Select"/"RM Dislike" first group): step 1 + neutral pug shown, the rest hidden —
+     some sites' Webflow CSS shows step 3 by default and relied on IX to fix it on load. */
+  [data-rm]:not([data-rm-state]) [data-rm-step="1"] { display: flex; }
+  [data-rm]:not([data-rm-state]) [data-rm-step="2"],
+  [data-rm]:not([data-rm-state]) [data-rm-step="3"] { display: none; }
+  [data-rm]:not([data-rm-state]) .rm-pet.neutral { display: inline-block; }
+  [data-rm]:not([data-rm-state]) .rm-pet.happy,
+  [data-rm]:not([data-rm-state]) .rm-pet.sad { display: none; }
+  [data-rm][data-rm-state="like"] [data-rm-step="1"],
+  [data-rm][data-rm-state="dislike"] [data-rm-step="1"] { display: none; }
+  [data-rm][data-rm-state="like"] [data-rm-step="2"] { display: flex; }
+  [data-rm][data-rm-state="like"] [data-rm-step="3"],
+  [data-rm][data-rm-state="dislike"] [data-rm-step="2"] { display: none; }
+  [data-rm][data-rm-state="dislike"] [data-rm-step="3"] { display: flex; }
+  [data-rm][data-rm-state="like"] .rm-pet.neutral,
+  [data-rm][data-rm-state="dislike"] .rm-pet.neutral { display: none; }
+  [data-rm][data-rm-state="like"] .rm-pet.happy { display: block; }
+  [data-rm][data-rm-state="dislike"] .rm-pet.sad { display: block; }
+
+  /* Webflow IX "RM Hover" / "RM Hover Out" / "RM Social Hover" (desktop breakpoint only, as on live):
+     the deco icons start hidden 48px low and fly in on hover (200ms), the paw image grows to 1.1 (100ms);
+     on hover out the icons fade (500ms) and only then drop back to their start offset. */
+  @media (min-width: 992px) {
+    .rm-options-link-block .rm-option-deco-1,
+    .rm-options-link-block .rm-option-deco-2,
+    .rm-options-link-block .rm-option-deco-3 {
+      opacity: 0;
+      transition: opacity var(--wf-duration-500) ease-in-out, transform var(--wf-duration-0) linear var(--wf-duration-500);
+    }
+    .rm-options-link-block .rm-option-deco-1 { transform: translate(40px, 48px); }
+    .rm-options-link-block .rm-option-deco-2 { transform: translate(0, 48px); }
+    .rm-options-link-block .rm-option-deco-3 { transform: translate(-32px, 48px); }
+    .rm-options-link-block:hover .rm-option-deco-1,
+    .rm-options-link-block:hover .rm-option-deco-2,
+    .rm-options-link-block:hover .rm-option-deco-3 {
+      opacity: 1;
+      transform: translate(0, 0);
+      transition: opacity var(--wf-duration-200) ease, transform var(--wf-duration-200) ease-in-out;
+    }
+    .rm-options-link-block .rm-options-image { transition: transform var(--wf-duration-500) ease; }
+    .rm-options-link-block:hover .rm-options-image { transform: scale(1.1); transition: transform var(--wf-duration-100) ease-in-out; }
+    .rm-social-link-block .rm-social-icon-wrapper { transition: transform var(--wf-duration-200) ease-in-out; }
+    .rm-social-link-block:hover .rm-social-icon-wrapper { transform: scale(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rm-options-link-block *, .rm-social-link-block * { transition: none !important; }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Webflow IX "RM Like Select" / "RM Dislike": step 1 goes away at once, the next step fades in.
+  const fadeIn = (el: Element | null, delay: number, duration: number) => {
+    if (!el || reduce) return;
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration, delay, easing: "ease", fill: "backwards" });
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-rm]").forEach((modal) => {
+    modal.querySelectorAll<HTMLElement>("[data-rm-action]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        modal.dataset.rmState = btn.dataset.rmAction;
+        fadeIn(modal.querySelector(`[data-rm-step="${btn.dataset.rmAction === "like" ? 2 : 3}"]`), 150, 300);
+      });
+    });
+  });
+
+  // Popup: .rm-wrapper (BaseLayout) opened by any [data-modal-target="reputation-widget"].
+  // Webflow IX "RM Open" fades the overlay in over 500ms; "RM close" hides it at once.
+  const wrapper = document.querySelector<HTMLElement>("[data-rm-wrapper]");
+  if (wrapper) {
+    const modal = wrapper.querySelector<HTMLElement>("[data-rm]")!;
+    let opener: HTMLElement | null = null;
+    const close = () => {
+      wrapper.style.display = "";
+      document.body.classList.remove("has-open-modal");
+      delete modal.dataset.rmState;
+      opener?.focus();
+    };
+    document.addEventListener("click", (e) => {
+      const trigger = (e.target as Element).closest<HTMLElement>('[data-modal-target="reputation-widget"]');
+      if (!trigger) return;
+      e.preventDefault();
+      opener = trigger;
+      wrapper.style.display = "flex";
+      fadeIn(wrapper, 0, 500);
+      document.body.classList.add("has-open-modal");
+      modal.querySelector<HTMLElement>("[data-rm-close]")?.focus();
+    });
+    wrapper.addEventListener("click", (e) => {
+      if (e.target === wrapper || (e.target as Element).closest("[data-rm-close]")) close();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrapper.style.display) close(); });
+  }
+</script>
