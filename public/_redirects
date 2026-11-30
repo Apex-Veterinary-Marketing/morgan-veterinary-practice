@@ -1,1 +1,6 @@
 # Real 301s (Cloudflare serves these before any page).
+# Webflow CMS template pages live serves but its sitemap leaves out (Doctors, Categories collections).
+/doctors/dr-katie-morgan        /meet-the-team   301
+/doctors/dr-katie-morgan/       /meet-the-team   301
+/categories/health              /blog            301
+/categories/health/             /blog            301

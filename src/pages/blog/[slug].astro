@@ -3,7 +3,7 @@
 // astroize.py with ASTROIZE_KEEP_IX=1) filled from src/content/blog. As on live: <title> = the CMS
 // title-tag, meta description = meta-description; "Written by Dr. Katie Morgan" (links to
 // /meet-the-team) + the post date; the thumbnail is the hero's CSS background; "Our Latest Stories" =
-// the 3 newest posts (the current post included), cards without the summary line (as on live).
+// the 3 newest posts (the current post included).
 // Changed from live: the "Our Latest Stories" cards link to their posts (live's links are "#").
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Image, getImage } from "astro:assets";
@@ -18,7 +18,19 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const site = await getSiteInfo();
-const latest = (await getAllPosts()).slice(0, 3);
+// "Our Latest Stories": live sorts this list by the CMS createdOn, a different order from the blog
+// index (which src/content/blog's createdOn reproduces). On live it is these three posts on every
+// post; a post published later than the imported ones (after 2025-02-07) goes in front of them.
+const LIVE_LATEST = [
+  "pet-dental-health-how-to-clean-and-care-for-your-pets-teeth-at-home",
+  "the-benefits-of-pet-physical-therapy-how-it-can-help-with-recovery-and-injury-prevention",
+  "pet-safety-how-to-keep-your-pet-safe-during-back-to-school-season",
+];
+const allPosts = await getAllPosts();
+const latest = [
+  ...allPosts.filter((p) => p.data.pubDate > new Date("2025-02-07T23:59:59Z")),
+  ...LIVE_LATEST.map((slug) => allPosts.find((p) => p.id === slug)).filter((p) => p !== undefined),
+].slice(0, 3);
 const fmtDate = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const thumb = post.data.postThumbnail ? (await getImage({ src: post.data.postThumbnail, width: 1600 })).src : undefined;
 const body = withTrackingPhone(post.body ?? "", site);
@@ -60,6 +72,7 @@ const TitleTag = bodyHasH1 ? "h2" : "h1";
 <div class="card-content">
 <div class="blog-post-date">{fmtDate(p.data.pubDate)}</div>
 <h3 class="blog-post-title">{p.data.name}</h3>
+<p>{p.data.postSummary}</p>
 <div class="read-more-wrap">
 <div class="read-more-link">Read More</div>
 <img src="/images/site/large-arrow-icon.svg" alt="" class="arrow-large" /></div></div></a></div>

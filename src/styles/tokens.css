@@ -49,29 +49,29 @@
 :root {
   /* --- Neutrals & text --------------------------------------------------- */
   --white: #ffffff; /* page/card surface; text on dark */
-  --text: #444242; /* body copy */
-  --text-muted: #63735e; /* captions, meta, placeholders — brand hue, always
+  --text: #484646; /* body copy — the live Webflow Base value (site.css body text) */
+  --text-muted: #587284; /* captions, meta, placeholders — brand hue, always
                       visibly lighter than --text, AA on every light bg */
   --light-grey: #d1d1d1; /* neutral borders/dividers */
 
   /* --- Backgrounds (very soft, brand-tinted) ----------------------------- */
-  --solid-bg: #f4f6f4; /* soft section/card/hover background (opaque) */
-  --base-bg: #ecefeb7a; /* same tint @48% — for layering over images/other bgs */
-  --alt-bg: #313e2dcc; /* dark brand tint @80% — dark section over an image/pattern
+  --solid-bg: #f2f5f8; /* soft section/card/hover background (opaque) */
+  --base-bg: #e9eef27a; /* same tint @48% — for layering over images/other bgs */
+  --alt-bg: #183c53cc; /* dark brand tint @80% — dark section over an image/pattern
                           (white text stays AA even over a white page) */
 
   /* --- Brand ------------------------------------------------------------- */
-  --main: #5d7854; /* primary brand; headings, links, primary buttons */
-  --main-dark: #232d20; /* darkest brand; footer bg, deep sections, hovers */
-  --main-light: #5d7854; /* lighter brand; accents, focus ring, link hover */
-  --main-soft: #869980; /* muted brand; subtle fills, borders on dark */
-  --cta: #b6865e; /* the action color: primary CTA buttons (white text is AA on it) */
-  --cta-hover: #c6a182; /* CTA hover/pressed */
+  --main: #2876a9; /* primary brand; headings, links, primary buttons */
+  --main-dark: #102e42; /* darkest brand; footer bg, deep sections, hovers */
+  --main-light: #2876a9; /* lighter brand; accents, focus ring, link hover */
+  --main-soft: #6697b8; /* muted brand; subtle fills, borders on dark */
+  --cta: #0063a5; /* the action color: primary CTA buttons (white text is AA on it) */
+  --cta-hover: #00233a; /* CTA hover/pressed */
 
   /* --- Translucent siblings & effects ------------------------------------ */
   --white-o85: #ffffffd9; /* white @85% — text on dark, glass panels */
-  --main-o50: #5d785480; /* --main @50% — image scrims, tinted overlays */
-  --main-soft-o50: #86998080; /* --main-soft @50% */
+  --main-o50: #2876a980; /* --main @50% — image scrims, tinted overlays */
+  --main-soft-o50: #6697b880; /* --main-soft @50% */
   --overlay-color: #00000080; /* black @50% — modal/hero scrim */
   --shadow: #0000001a; /* black @10% — the shadow COLOR (see --shadow-* below) */
   /* Webflow Base variables (live :root) read by the ported site.css */
@@ -88,7 +88,7 @@
    * ---------------------------------------------------------------------- */
   --heading: var(--main); /* h1-h6 color */
   --on-main: var(--white); /* text/icons on --main surfaces */
-  --on-cta: var(--main-dark); /* text/icons on --cta buttons. The generator sets this
+  --on-cta: var(--white); /* text/icons on --cta buttons. The generator sets this
                             to --main-dark instead when the brand accent is too
                             light for white text. */
   --focus-ring: var(--main-dark); /* :focus-visible outline color (Express: --main-light fails 3:1 on light bgs) */
