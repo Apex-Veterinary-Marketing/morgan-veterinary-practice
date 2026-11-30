@@ -4,8 +4,10 @@
 // hidden on live), copyright and "Made with love" row, the mobile callbar, the "How Did We Do?"
 // reputation popup (.rm-widget, opened/stepped by the site's own IX2 interactions in
 // src/scripts/ix2-lite.ts) and the floating Google-reviews pills.
-// Live quirks kept: "©Morgan Veterinary Practice 2022"; the popup's Google/Facebook/Yelp review links
-// point at another practice (Life Care Pet Hospital) on live — reported, not changed; the first
+// Live quirk kept: "©Morgan Veterinary Practice 2022". Changed from live: the popup's review links
+// pointed at another practice (LifeCare Pet Hospital, template leftover) — Google now opens Morgan's own
+// listing (same place id as the reviews pill); the Facebook and Yelp options are hidden (.hide) until
+// Morgan's own pages are known. The first
 // pill (href "#", "63 reviews") is display:none in site.css, as on live.
 // The second pill reads Morgan's own Google listing (site.googleWidgetId), same id as live.
 // The popup's "What Can We Improve?" form posts to Gravity Form 1065 (src/data/forms.ts).
@@ -114,17 +116,17 @@ const tel = phoneHref(site);
 <div class="rm-tagline">Can you please be more specific and leave us a review on your preferred platform?</div></div>
 <div class="rm-options-flex">
 <div class="rm-options-column-third">
-<a href="https://search.google.com/local/writereview?placeid=ChIJ17lu3F5BtokRlVnoyQNPADw" target="_blank" class="rm-social-link-block w-inline-block">
+<a href="https://search.google.com/local/writereview?placeid=ChIJg-Ydu6pG24gR9z6y8uyEl6c" target="_blank" class="rm-social-link-block w-inline-block">
 <div class="rm-social-icon-wrapper">
 <img src="/images/pages/footer/google-white.svg" alt="Google" class="rm-social-icon" /></div>
 <div class="rm-options-description small">Leave a review on <strong>Google →</strong></div></a></div>
-<div class="rm-options-column-third">
-<a href="https://www.facebook.com/lifecarepethospital/reviews/?ref=page_internal" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-options-column-third hide">
+<a href="#" target="_blank" class="rm-social-link-block w-inline-block">
 <div class="rm-social-icon-wrapper facebook">
 <img src="/images/pages/footer/facebook-white.svg" alt="Facebook" class="rm-social-icon" /></div>
 <div class="rm-options-description small">Leave a review on <strong>Facebook →</strong></div></a></div>
-<div class="rm-options-column-third">
-<a href="https://www.yelp.com/writeareview/biz/NfPyc1BzW-RFh7oZp4wnkA?return_url=%2Fbiz%2FNfPyc1BzW-RFh7oZp4wnkA&amp;source=biz_details_war_button" target="_blank" class="rm-social-link-block w-inline-block">
+<div class="rm-options-column-third hide">
+<a href="#" target="_blank" class="rm-social-link-block w-inline-block">
 <div class="rm-social-icon-wrapper yelp">
 <img src="/images/pages/footer/yelp-white.svg" alt="Yelp" class="rm-social-icon" /></div>
 <div class="rm-options-description small">Leave a review on <strong class="bold-text">Yelp →</strong></div></a></div></div></div></div>

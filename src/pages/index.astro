@@ -3,8 +3,9 @@
 // webflow-migrations/_tools/astroize.py with ASTROIZE_KEEP_IX=1: markup, ids, class names and the
 // data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
-// Live quirks kept: the "Under construction / Coming soon" gallery tile; the address, "Follow Us" and
-// "Write A Review" links are href "#" on live. Not ported: the hidden (.hide) map embed,
+// Live quirks kept: the "Under construction / Coming soon" gallery tile; the address, Google "Follow Us"
+// and "Write A Review" links are href "#" on live. Changed: live's "Follow Us" Facebook icon links to
+// LifeCare Pet Hospital (another practice) — "#" here like its Google twin. Not ported: the hidden (.hide) map embed,
 // which shows LifeCare Pet Hospital's map. The hero background video is self-hosted (public/videos).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
@@ -57,7 +58,7 @@ const tel = phoneHref(site);
 <div id="w-node-_7ae75262-85c6-88f6-4d13-2f7b583197fc-c384460c" class="gallery-grid-item">
 <div class="gallery-grid-image _7"></div></div></div>
 <div class="home-meet-social-wrapper">
-<a href="https://www.facebook.com/lifecarepethospital/" target="_blank" class="social-icon w-inline-block">
+<a href="#" target="_blank" class="social-icon w-inline-block">
 <img src="/images/pages/index/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
 <a href="#" target="_blank" class="social-icon w-inline-block">
 <img src="/images/pages/index/google-white.svg" alt="google icon" class="social-icon-image" /></a></div></div></div>
