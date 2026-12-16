@@ -117,7 +117,7 @@ export const siteInfo: SiteInfo = {
   googleRating: 4.8,
   googleWidgetId: "ChIJg-Ydu6pG24gR9z6y8uyEl6c",
   cityState: "Cape Coral, FL",
-  url: "https://www.morganveterinarypractice.com",
+  url: "https://morganveterinarypractice.com",
   logoColor: "/images/pages/header/morgan-logo.svg",
   gtmId: "GTM-5PL2QM2",
 };
